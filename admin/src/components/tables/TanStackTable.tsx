@@ -11,6 +11,7 @@ import {
 import { Link } from "react-router";
 import axios from "axios";
 import { useNavigate } from "react-router";
+import {toast} from 'react-toastify'
 
 // Define types
 interface User {
@@ -501,12 +502,12 @@ const TanStackTable = ({uri1}) => {
           header: "Action",
           cell: (info) => <>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
-                    onClick={() => navigate('/products/' + info.getValue() as string)}
+                    onClick={() => navigate('/categories/' + info.getValue() as string)}
                   >
                     Detail
               </button>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
-                    onClick={() => deleteItem()}
+                    onClick={() => deleteCategories(info.getValue() as string)}
                   >
                     Hapus
               </button>
@@ -621,6 +622,84 @@ const TanStackTable = ({uri1}) => {
       setIsLoading(false);
     }
   };
+
+  const deleteCategories = async (id) =>{
+    try {
+      if(id){
+        await axios.delete(`${BASE_URL}/categories/` + id, {withCredentials: true})
+                    .then(result =>{
+                      console.log('result', result)
+                      if(result.status === 200){
+                        toast.success('Berhasil, Berhasil menghapus kategori')
+                      }
+                    })
+                    .catch(error => {
+                      toast.error('Gagal, gagal menghapus kategori')
+                    })
+      }
+    } catch (error) {
+      toast.error('Gagal, gagal menghapus kategori')
+
+    }
+  }
+  const deleteProduct = async (id) =>{
+    try {
+      if(id){
+        await axios.delete(`${BASE_URL}/product/` + id, {withCredentials: true})
+                    .then(result =>{
+                      console.log('result', result)
+                      if(result.status === 200){
+                        toast.success('Berhasil, Berhasil menghapus produk')
+                      }
+                    })
+                    .catch(error => {
+                      toast.error('Gagal, gagal menghapus produk')
+                    })
+      }
+    } catch (error) {
+      toast.error('Gagal, gagal menghapus produk')
+
+    }
+  }
+
+  const deleteOrder = async (id) =>{
+    try {
+      if(id){
+        await axios.delete(`${BASE_URL}/orders/` + id, {withCredentials: true})
+                    .then(result =>{
+                      console.log('result', result)
+                      if(result.status === 200){
+                        toast.success('Berhasil, Berhasil menghapus pesanan')
+                      }
+                    })
+                    .catch(error => {
+                      toast.error('Gagal, gagal menghapus pesanan')
+                    })
+      }
+    } catch (error) {
+      toast.error('Gagal, gagal menghapus pesanan')
+
+    }
+  }
+  const deleteCustomer = async (id) =>{
+    try {
+      if(id){ 
+        await axios.delete(`${BASE_URL}/customers/` + id, {withCredentials: true})
+                    .then(result =>{
+                      console.log('result', result)
+                      if(result.status === 200){
+                        toast.success('Berhasil, Berhasil menghapus pelanggan')
+                      }
+                    })
+                    .catch(error => {
+                      toast.error('Gagal, gagal menghapus produk')
+                    })
+      }
+    } catch (error) {
+      toast.error('Gagal, gagal menghapus produk')
+
+    }
+  }
 
   useEffect(() => {
     if(uri1){

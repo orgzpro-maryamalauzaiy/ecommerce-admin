@@ -55,7 +55,7 @@ export default function UserMetaCard({token}) {
     try {
       await axios.patch(`${BASE_URL}/profile`, user,{ withCredentials: true })
                   .then(result => {
-                    console.log(result)
+                    console.log('result from meta card', result)
                     if(result === 200){
                       setUser({
                         full_name: result.data.data.full_name

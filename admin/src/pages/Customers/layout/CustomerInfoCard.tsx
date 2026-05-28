@@ -23,7 +23,7 @@ export default function CustomerInfoCard({id}) {
       console.log('id', id)
       getCustomer()
     }
-  }, [id, customer])
+  }, [id])
 
   const getCustomer = async () => {
     try {

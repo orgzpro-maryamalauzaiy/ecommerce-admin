@@ -19,6 +19,7 @@ export default function UserAddressCard({token}) {
       password: "",
       // confirm_password: ""
     })
+  const [confirm_password, setConfirmPassword] = useState("")
   const [error, setError] = useState(
     {
       error: false,
@@ -31,8 +32,8 @@ export default function UserAddressCard({token}) {
       getCredential()
     }
     console.log('user', user)
-    if(user.confirm_password){
-      if(user.confirm_password !== user.password){
+    if(confirm_password){
+      if(confirm_password !== user.password){
         setError({
           error: true,
           message: 'Konfirmasi Password dengan Password tidak sama.'
@@ -40,7 +41,7 @@ export default function UserAddressCard({token}) {
 
       }
     }
-  }, [token, user.confirm_password])
+  }, [token])
 
   const getCredential = async () => {
     try {
@@ -86,11 +87,15 @@ export default function UserAddressCard({token}) {
                       //   // avatar: result.data.avatar,
                       //   // password: result.data.data.password,
                       // })
+                      setUser({...user, password: ""})
+                      setConfirmPassword("")
                     }
                   })
 
     } catch (error) {
       toast.error('Error!, Get profile error: ' + error)
+      setUser({...user, password: ""})
+      setConfirmPassword("")
     }
     closeModal();
   };
@@ -108,9 +113,9 @@ export default function UserAddressCard({token}) {
                 <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">
                   Password
                 </p>
-                {/* <p className="text-sm font-medium text-gray-800 dark:text-white/90">
-                  United States.
-                </p> */}
+                <p className="text-sm font-medium text-gray-800 dark:text-white/90">
+                  ******
+                </p>
               </div>
 
               {/* <div>
@@ -185,7 +190,7 @@ export default function UserAddressCard({token}) {
 
                 <div>
                   <Label>Confirm Password</Label>
-                  <Input type="password" value={user.confirm_password} onChange={(e) => handleFormData('confirm_password', e.target.value)}/>
+                  <Input type="password" value={confirm_password} onChange={(e) => setConfirmPassword(e.target.value)}/>
                   {/* setUser({...user, confirm_password: e.target.value}) */}
                   {error.error && (
                     <span className="text-red-400 text-sm">{error.message} </span>

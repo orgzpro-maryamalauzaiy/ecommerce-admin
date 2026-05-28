@@ -11,16 +11,16 @@ const BASE_URL = import.meta.env.VITE_SERVER_MODE === 'development' ? import.met
 
 export default function CategoryInfoCard({id}) {
   const { isOpen, openModal, closeModal } = useModal();
-  const [category, setcategory] = useState({
+  const [category, setCategory] = useState({
       name: "",
       parent_id: ""
     })
 
   useEffect(() => {
-    if(!category){
+    if(id){
       getCategory()
     }
-  }, [id, category])
+  }, [id])
 
   const getCategory = async () => {
     try {
@@ -28,7 +28,7 @@ export default function CategoryInfoCard({id}) {
                   .then(result => {
                     console.log('result', result)
                     if(result.status === 200){
-                      setcategory({
+                      setCategory({
                         name: result.data.data.name,
                         parent_id: result.data.data.parent_id,
                       })
@@ -43,12 +43,13 @@ export default function CategoryInfoCard({id}) {
   const handleSave = async () => {
     // Handle save logic here
     console.log("Saving changes...");
+    console.log('category', category)
     try {
       await axios.patch(`${BASE_URL}/categories/${id}`, category, {withCredentials: true})
                   .then(result => {
                     console.log(result)
-                    if(result === 200){
-                      setcategory({
+                    if(result.status === 200){
+                      setCategory({
                         name: result.data.data.name,
                         parent_id: result.data.data.parent_id
                       })
@@ -145,9 +146,9 @@ export default function CategoryInfoCard({id}) {
             <h4 className="mb-2 text-2xl font-semibold text-gray-800 dark:text-white/90">
               Edit Category
             </h4>
-            <p className="mb-6 text-sm text-gray-500 dark:text-gray-400 lg:mb-7">
+            {/* <p className="mb-6 text-sm text-gray-500 dark:text-gray-400 lg:mb-7">
               Update your details to keep your categories up-to-date.
-            </p>
+            </p> */}
           </div>
           <form className="flex flex-col">
             <div className="custom-scrollbar h-[450px] overflow-y-auto px-2 pb-3">
@@ -202,7 +203,7 @@ export default function CategoryInfoCard({id}) {
 
                   <div className="col-span-2 lg:col-span-1">
                     <Label>Nama</Label>
-                    <Input type="text" value={category.name} onChange={(e) => setcategory({...category, name: e.target.value})} />
+                    <Input type="text" value={category.name} onChange={(e) => setCategory({...category, name: e.target.value})} />
                   </div>
 
                   {/* <div className="col-span-2 lg:col-span-1">
@@ -222,7 +223,7 @@ export default function CategoryInfoCard({id}) {
                 Close
               </Button>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
-                onClick={() => handleSave()}
+                onClick={handleSave}
               >
                 Save
               </button>

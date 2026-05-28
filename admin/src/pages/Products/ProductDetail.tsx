@@ -20,9 +20,9 @@ interface Product {
   price: number;
   original_price: number;
   discount: number;
-  bgColor: string;
-  panelColor: string;
-  textColor: string;
+  bg_color: string;
+  panel_color: string;
+  text_color: string;
   stock: number;
   category: string;
   sku: string;
@@ -62,9 +62,9 @@ const ProductDetail: React.FC<ProductDetailPageProps> = ({ mode = 'edit' }) => {
     price: 0,
     original_price: 0,
     discount: 0,
-    bgColor: "#ffffff",
-    panelColor: "#f3f4f6",
-    textColor: "#000000",
+    bg_color: "#ffffff",
+    panel_color: "#f3f4f6",
+    text_color: "#000000",
     stock: 0,
     category: "",
     sku: "",
@@ -224,15 +224,16 @@ const ProductDetail: React.FC<ProductDetailPageProps> = ({ mode = 'edit' }) => {
       formData.append('price', product.price.toString());
       formData.append('original_price', product.original_price.toString()); // Fix field name
       formData.append('discount', product.discount.toString());
-      formData.append('bgColor', product.bgColor);
-      formData.append('panelColor', product.panelColor);
-      formData.append('textColor', product.textColor);
+      formData.append('bg_color', product.bg_color);
+      formData.append('panel_color', product.panel_color);
+      formData.append('text_color', product.text_color);
       formData.append('stock', product.stock.toString());
       formData.append('category', product.category);
       formData.append('sku', product.sku);
       formData.append('colors', JSON.stringify(product.colors));
 
-      let response;
+      let response = { status : 0};
+
       if (mode === 'create') {
         response = await axios.post(`${BASE_URL}/products`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
@@ -246,28 +247,42 @@ const ProductDetail: React.FC<ProductDetailPageProps> = ({ mode = 'edit' }) => {
         });
         toast.success('Product created successfully!');
       } else if (id) {
-        response = await axios.patch(`${BASE_URL}/products/${id}`, formData, {
-          headers: { 'Content-Type': 'multipart/form-data' },
-          withCredentials: true,
-          onUploadProgress: (progressEvent) => {
-            if (progressEvent.total) {
-              const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-              setUploadProgress(percent);
+        if(product.image){
+          response = await axios.patch(`${BASE_URL}/products/${id}`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+            withCredentials: true,
+            onUploadProgress: (progressEvent) => {
+              if (progressEvent.total) {
+                const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+                setUploadProgress(percent);
+              }
             }
-          }
-        });
-        toast.success('Product updated successfully!');
-      }
-
-      if (response && response.status === 200) {
-        if (mode === 'create') {
-          navigate('/products');
-        } else {
-          // FIX: Turn off edit mode and refresh data
-          setIsEditing(false);
-          await fetchProduct(); // Refresh the product data
+          });
+        }else{
+        response = await axios.patch(`${BASE_URL}/products/${id}`, formData, {
+            withCredentials: true,
+            onUploadProgress: (progressEvent) => {
+              if (progressEvent.total) {
+                const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+                setUploadProgress(percent);
+              }
+            }
+          });
         }
       }
+
+        toast.success('Product updated successfully!');
+
+
+        if (response && response?.status === 200) {
+          if (mode === 'create') {
+            navigate('/products');
+          } else {
+            // FIX: Turn off edit mode and refresh data
+            setIsEditing(false);
+            await fetchProduct(); // Refresh the product data
+          }
+        }
     } catch (error) {
       console.error('Error saving product:', error);
       toast.error(mode === 'create' ? 'Failed to create product' : 'Failed to update product');
@@ -455,22 +470,22 @@ const ProductDetail: React.FC<ProductDetailPageProps> = ({ mode = 'edit' }) => {
                   <div>
                     <p className="text-sm text-gray-500 dark:text-gray-400">Background Color</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.bgColor }} />
-                      <span className="text-gray-800 dark:text-white">{product.bgColor}</span>
+                      <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.bg_color }} />
+                      <span className="text-gray-800 dark:text-white">{product.bg_color}</span>
                     </div>
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 dark:text-gray-400">Panel Color</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.panelColor }} />
-                      <span className="text-gray-800 dark:text-white">{product.panelColor}</span>
+                      <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.panel_color }} />
+                      <span className="text-gray-800 dark:text-white">{product.panel_color}</span>
                     </div>
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 dark:text-gray-400">Text Color</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.textColor }} />
-                      <span className="text-gray-800 dark:text-white">{product.textColor}</span>
+                      <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.text_color }} />
+                      <span className="text-gray-800 dark:text-white">{product.text_color}</span>
                     </div>
                   </div>
                 </div>
@@ -667,7 +682,7 @@ const ProductDetail: React.FC<ProductDetailPageProps> = ({ mode = 'edit' }) => {
                   disabled={isUploading}
                 >
                   <div className="w-4 h-4 rounded-full border border-gray-300" style={{ backgroundColor: color.hex }} />
-                  <span className="text-sm">{color.label}</span>
+                  <span className="text-sm">{color.base}</span>
                 </button>
               ))}
             </div>
@@ -681,24 +696,24 @@ const ProductDetail: React.FC<ProductDetailPageProps> = ({ mode = 'edit' }) => {
           {/* Color Customization */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <Label htmlFor="bgColor">Background Color</Label>
+              <Label htmlFor="bg_color">Background Color</Label>
               <div className="flex items-center gap-3">
-                <input type="color" id="bgColor" name="bgColor" value={product.bgColor} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
-                <Input type="text" value={product.bgColor} onChange={handleInputChange} name="bgColor" placeholder="#ffffff" className="font-mono" disabled={isUploading} />
+                <input type="color" id="bg_color" name="bg_color" value={product.bg_color} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
+                <Input type="text" value={product.bg_color} onChange={handleInputChange} name="bg_color" placeholder="#ffffff" className="font-mono" disabled={isUploading} />
               </div>
             </div>
             <div>
-              <Label htmlFor="panelColor">Panel Color</Label>
+              <Label htmlFor="panel_color">Panel Color</Label>
               <div className="flex items-center gap-3">
-                <input type="color" id="panelColor" name="panelColor" value={product.panelColor} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
-                <Input type="text" value={product.panelColor} onChange={handleInputChange} name="panelColor" placeholder="#f3f4f6" className="font-mono" disabled={isUploading} />
+                <input type="color" id="panel_color" name="panel_color" value={product.panel_color} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
+                <Input type="text" value={product.panel_color} onChange={handleInputChange} name="panel_color" placeholder="#f3f4f6" className="font-mono" disabled={isUploading} />
               </div>
             </div>
             <div>
-              <Label htmlFor="textColor">Text Color</Label>
+              <Label htmlFor="text_color">Text Color</Label>
               <div className="flex items-center gap-3">
-                <input type="color" id="textColor" name="textColor" value={product.textColor} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
-                <Input type="text" value={product.textColor} onChange={handleInputChange} name="textColor" placeholder="#000000" className="font-mono" disabled={isUploading} />
+                <input type="color" id="text_color" name="text_color" value={product.text_color} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
+                <Input type="text" value={product.text_color} onChange={handleInputChange} name="text_color" placeholder="#000000" className="font-mono" disabled={isUploading} />
               </div>
             </div>
           </div>
@@ -749,9 +764,9 @@ export default ProductDetail;
 //   price: number;
 //   original_price: number;
 //   discount: number;
-//   bgColor: string;
-//   panelColor: string;
-//   textColor: string;
+//   bg_color: string;
+//   panel_color: string;
+//   text_color: string;
 //   stock: number;
 //   category: string;
 //   sku: string;
@@ -790,9 +805,9 @@ export default ProductDetail;
 //     price: 0,
 //     original_price: 0,
 //     discount: 0,
-//     bgColor: "#ffffff",
-//     panelColor: "#f3f4f6",
-//     textColor: "#000000",
+//     bg_color: "#ffffff",
+//     panel_color: "#f3f4f6",
+//     text_color: "#000000",
 //     stock: 0,
 //     category: "",
 //     sku: "",
@@ -951,9 +966,9 @@ export default ProductDetail;
 //       formData.append('price', product.price.toString());
 //       formData.append('originalPrice', product.original_price.toString());
 //       formData.append('discount', product.discount.toString());
-//       formData.append('bgColor', product.bgColor);
-//       formData.append('panelColor', product.panelColor);
-//       formData.append('textColor', product.textColor);
+//       formData.append('bg_color', product.bg_color);
+//       formData.append('panel_color', product.panel_color);
+//       formData.append('text_color', product.text_color);
 //       formData.append('stock', product.stock.toString());
 //       formData.append('category', product.category);
 //       formData.append('sku', product.sku);
@@ -1167,22 +1182,22 @@ export default ProductDetail;
 //                   <div>
 //                     <p className="text-sm text-gray-500 dark:text-gray-400">Background Color</p>
 //                     <div className="flex items-center gap-2 mt-1">
-//                       <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.bgColor }} />
-//                       <span className="text-gray-800 dark:text-white">{product.bgColor}</span>
+//                       <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.bg_color }} />
+//                       <span className="text-gray-800 dark:text-white">{product.bg_color}</span>
 //                     </div>
 //                   </div>
 //                   <div>
 //                     <p className="text-sm text-gray-500 dark:text-gray-400">Panel Color</p>
 //                     <div className="flex items-center gap-2 mt-1">
-//                       <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.panelColor }} />
-//                       <span className="text-gray-800 dark:text-white">{product.panelColor}</span>
+//                       <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.panel_color }} />
+//                       <span className="text-gray-800 dark:text-white">{product.panel_color}</span>
 //                     </div>
 //                   </div>
 //                   <div>
 //                     <p className="text-sm text-gray-500 dark:text-gray-400">Text Color</p>
 //                     <div className="flex items-center gap-2 mt-1">
-//                       <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.textColor }} />
-//                       <span className="text-gray-800 dark:text-white">{product.textColor}</span>
+//                       <div className="w-8 h-8 rounded border" style={{ backgroundColor: product.text_color }} />
+//                       <span className="text-gray-800 dark:text-white">{product.text_color}</span>
 //                     </div>
 //                   </div>
 //                 </div>
@@ -1369,24 +1384,24 @@ export default ProductDetail;
 //           {/* Color Customization */}
 //           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 //             <div>
-//               <Label htmlFor="bgColor">Background Color</Label>
+//               <Label htmlFor="bg_color">Background Color</Label>
 //               <div className="flex items-center gap-3">
-//                 <input type="color" id="bgColor" name="bgColor" value={product.bgColor} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
-//                 <Input type="text" value={product.bgColor} onChange={handleInputChange} name="bgColor" placeholder="#ffffff" className="font-mono" disabled={isUploading} />
+//                 <input type="color" id="bg_color" name="bg_color" value={product.bg_color} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
+//                 <Input type="text" value={product.bg_color} onChange={handleInputChange} name="bg_color" placeholder="#ffffff" className="font-mono" disabled={isUploading} />
 //               </div>
 //             </div>
 //             <div>
-//               <Label htmlFor="panelColor">Panel Color</Label>
+//               <Label htmlFor="panel_color">Panel Color</Label>
 //               <div className="flex items-center gap-3">
-//                 <input type="color" id="panelColor" name="panelColor" value={product.panelColor} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
-//                 <Input type="text" value={product.panelColor} onChange={handleInputChange} name="panelColor" placeholder="#f3f4f6" className="font-mono" disabled={isUploading} />
+//                 <input type="color" id="panel_color" name="panel_color" value={product.panel_color} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
+//                 <Input type="text" value={product.panel_color} onChange={handleInputChange} name="panel_color" placeholder="#f3f4f6" className="font-mono" disabled={isUploading} />
 //               </div>
 //             </div>
 //             <div>
-//               <Label htmlFor="textColor">Text Color</Label>
+//               <Label htmlFor="text_color">Text Color</Label>
 //               <div className="flex items-center gap-3">
-//                 <input type="color" id="textColor" name="textColor" value={product.textColor} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
-//                 <Input type="text" value={product.textColor} onChange={handleInputChange} name="textColor" placeholder="#000000" className="font-mono" disabled={isUploading} />
+//                 <input type="color" id="text_color" name="text_color" value={product.text_color} onChange={handleInputChange} className="w-10 h-10 cursor-pointer rounded border border-gray-300" disabled={isUploading} />
+//                 <Input type="text" value={product.text_color} onChange={handleInputChange} name="text_color" placeholder="#000000" className="font-mono" disabled={isUploading} />
 //               </div>
 //             </div>
 //           </div>

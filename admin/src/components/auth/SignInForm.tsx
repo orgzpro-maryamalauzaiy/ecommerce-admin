@@ -9,42 +9,54 @@ import {toast} from 'react-toastify'
 import axios from "axios";
 import Cookies from "js-cookie"
 import {useAuth} from '../../providers/AuthProvider'
+import {login, loading} from '../../redux/authSlice'
+import { useDispatch } from "react-redux";
 
-// import Cookie from 'js-cookie'
+import Cookiee from 'js-cookie'
 
 const BASE_URL = import.meta.env.VITE_SERVER_MODE === 'development' ? import.meta.env.VITE_DEV_URL : import.meta.env.VITE_PROD_URL
 
-export default function SignInForm({}) {
+export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
+  const [token, setToken] = useState(Cookies.get('token')|| null)
   const [user, setUser] = useState({
     email: "",
     password: ""
   })
   // const {setToken} = useAuth()
+  const dispatch = useDispatch()
   const navigate = useNavigate()
 
   const handleLogin = async () => {
     console.log('user', user)
     try {
-      await axios.post(`${BASE_URL}/auth/login`, {username: user.email, password: user.password})
-                      .then(result => {
-                      console.log('result', result)
-                        if(result.status == 200){
-                          console.log('token', result.data.data)
-                          Cookies.set('token', result.data.data.token)
-                          // setToken()
-                          // handleCookie({token: result.data.data.token})
-                          toast.success('Great!, You are logged in.')
-                          navigate('/')
-                        }
-                      })
-                      .catch(error => {
-                        toast.error('Failed!, Logged in error.')
-                        console.log('error', error)
-                        // setShowModal(true)
-                        // setMessageModal({error: true, message: })
-                      })
+      // await axios.post(`${BASE_URL}/auth/login`, {username: user.email, password: user.password})
+      //                 .then(result => {
+      //                 console.log('result', result)
+      //                   if(result.status == 200){
+      //                     console.log('token', result.data.data)
+      //                     Cookies.set('token', result.data.data.token)
+      //                     // setToken()
+      //                     // handleCookie({token: result.data.data.token})
+      //                     toast.success('Great!, You are logged in.')
+      //                     navigate('/')
+      //                   }
+      //                 })
+      //                 .catch(error => {
+      //                   toast.error('Failed!, Logged in error.')
+      //                   console.log('error', error)
+      //                   // setShowModal(true)
+      //                   // setMessageModal({error: true, message: })
+      //                 })
+
+      dispatch(login({username: user.email, password: user.password}))
+
+      if(!loading && token){
+        toast.success('Berhasil, Berhasil login!.')
+        console.log('loading', loading, token)
+        navigate('/')
+      }
     } catch (error) {
       console.log('error', error)
 

@@ -10,7 +10,7 @@ const ProtectedRoute = ({token}) => {
   if (!token) {
     // If not authenticated, redirect to the login page
     // return <Navigate to="/signin" />;
-    return <SignIn token={token} ></SignIn>
+    return <SignIn ></SignIn>
   }
 
   // If authenticated, render the child routes
