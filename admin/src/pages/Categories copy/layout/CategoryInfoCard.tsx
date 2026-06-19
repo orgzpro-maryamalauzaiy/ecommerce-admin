@@ -47,7 +47,7 @@ export default function CategoryInfoCard({id}) {
       await axios.patch(`${BASE_URL}/categories/${id}`, category, {withCredentials: true})
                   .then(result => {
                     console.log(result)
-                    if(result === 200){
+                    if(result.status === 200){
                       setcategory({
                         name: result.data.data.name,
                         parent_id: result.data.data.parent_id
@@ -221,7 +221,7 @@ export default function CategoryInfoCard({id}) {
               <Button size="sm" variant="outline" onClick={closeModal}>
                 Close
               </Button>
-              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+              <button type='button' className="flex items-center justify-center px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
                 onClick={() => handleSave()}
               >
                 Save

@@ -11,12 +11,14 @@ const BASE_URL = import.meta.env.VITE_SERVER_MODE === 'development'? import.meta
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   const [user, setUser] = useState({
     "full_name": "",
     "email": "",
     "phone_number": "",
-    "password": ""
+    "password": "",
+    "confirm_password": ""
   })
   const navigate = useNavigate()
 
@@ -24,7 +26,9 @@ export default function SignUpForm() {
     console.log('user', user)
     try {
 
-      await axios.post(`${BASE_URL}/auth/register`, user)
+      const { confirm_password, ...user_data } = user
+
+      await axios.post(`${BASE_URL}/auth/register`, user_data)
                   .then(result => {
                     console.log('result', result)
                     if(result.status === 200){
@@ -41,26 +45,26 @@ export default function SignUpForm() {
   return (
     <div className="flex flex-col flex-1 w-full overflow-y-auto lg:w-1/2 no-scrollbar">
       <div className="w-full max-w-md mx-auto mb-5 sm:pt-10">
-        <Link
+        {/* <Link
           to="/"
           className="inline-flex items-center text-sm text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
         >
           <ChevronLeftIcon className="size-5" />
           Back to dashboard
-        </Link>
+        </Link> */}
       </div>
       <div className="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
         <div>
           <div className="mb-5 sm:mb-8">
             <h1 className="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
-              Sign Up
+              Register
             </h1>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Enter your email and password to sign up!
+              Enter your email and password to register!
             </p>
           </div>
           <div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5">
+            {/* <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5">
               <button className="inline-flex items-center justify-center gap-3 py-3 text-sm font-normal text-gray-700 transition-colors bg-gray-100 rounded-lg px-7 hover:bg-gray-200 hover:text-gray-800 dark:bg-white/5 dark:text-white/90 dark:hover:bg-white/10">
                 <svg
                   width="20"
@@ -101,8 +105,8 @@ export default function SignUpForm() {
                 </svg>
                 Sign up with X
               </button>
-            </div>
-            <div className="relative py-3 sm:py-5">
+            </div> */}
+            {/* <div className="relative py-3 sm:py-5">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-gray-200 dark:border-gray-800"></div>
               </div>
@@ -111,23 +115,10 @@ export default function SignUpForm() {
                   Or
                 </span>
               </div>
-            </div>
+            </div> */}
             <form>
               <div className="space-y-5">
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {/* <!-- First Name --> */}
-                  <div className="sm:col-span-1">
-                    <Label>
-                      First Name<span className="text-error-500">*</span>
-                    </Label>
-                    <Input
-                      type="text"
-                      id="full_name"
-                      name="full_name"
-                      placeholder="Enter your full name"
-                      onChange={(e) => setUser({...user, full_name: e.target.value})}
-                    />
-                  </div>
+                {/* <div className="grid grid-cols-1 gap-5 sm:grid-cols-2"> */}
                   {/* <!-- Last Name --> */}
                   {/* <div className="sm:col-span-1">
                     <Label>
@@ -141,6 +132,19 @@ export default function SignUpForm() {
                       onChange={(e) => setUser({...user, full_name: e.target.value})}
                     />
                   </div> */}
+                {/* </div> */}
+                {/* <!-- First Name --> */}
+                <div className="sm:col-span-1">
+                  <Label>
+                    First Name<span className="text-error-500">*</span>
+                  </Label>
+                  <Input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    onChange={(e) => setUser({...user, full_name: e.target.value})}
+                  />
                 </div>
                 {/* <!-- Email --> */}
                 <div>
@@ -189,6 +193,32 @@ export default function SignUpForm() {
                         <EyeCloseIcon className="fill-gray-500 dark:fill-gray-400 size-5" />
                       )}
                     </span>
+                  </div>
+                </div>
+                {/* <!-- Confirm Password --> */}
+                <div>
+                  <Label>
+                    Konfirmasi Password<span className="text-error-500">*</span>
+                  </Label>
+                  <div className="relative">
+                    <Input
+                      placeholder="Reenter your password"
+                      type={showConfirmPassword ? "text" : "password"}
+                      onChange={(e) => setUser({...user, confirm_password: e.target.value})}
+                    />
+                    <span
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      className="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2"
+                    >
+                      {showConfirmPassword ? (
+                        <EyeIcon className="fill-gray-500 dark:fill-gray-400 size-5" />
+                      ) : (
+                        <EyeCloseIcon className="fill-gray-500 dark:fill-gray-400 size-5" />
+                      )}
+                    </span>
+                    {user.confirm_password && user.confirm_password != user.password && (
+                      <span className="text-red-400">Password dan konfirmasi password tidak sama.</span>
+                    )}
                   </div>
                 </div>
                 {/* <!-- Checkbox --> */}

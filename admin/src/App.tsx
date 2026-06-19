@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router";
+import { BrowserRouter as Router, Routes, Route, useNavigate, Navigate } from "react-router";
 import { RouterProvider } from "react-router-dom";
 import SignIn from "./pages/AuthPages/SignIn";
 import SignUp from "./pages/AuthPages/SignUp";
@@ -25,7 +25,7 @@ import Products from "./pages/Products/Products"
 import Categories from "./pages/Categories/Categories"
 import Orders from "./pages/Orders/Orders"
 import Customers from "./pages/Customers/Customers"
-import ProductCreate from "./components/form/form-elements/ProductAddInput";
+import ProductCreate from "./pages/Products/ProductCreate";
 import ProductDetail from "./pages/Products/ProductDetail";
 import CustomerCreate from "./pages/Categories/CategoryCreate";
 import CategoryCreate from "./pages/Categories/CategoryCreate";
@@ -36,12 +36,18 @@ import OrderReports from "./pages/OrderReports/OrderReports"
 import Cookies from "js-cookie";
 import {useAuth} from './providers/AuthProvider'
 import OrderDetail from "./pages/Orders/OrderDetail";
+import { useSelector } from "react-redux";
+import ResetPasswordForm from "./components/auth/ResetPasswordForm";
+import ResetPassword from "./pages/AuthPages/ResetPassword";
 // import { useCookies } from 'react-cookie'
 
 
 export default function App() {
   // const [cookies, setCookie] = useCookies(['token'])
+  const {userEmail} = useSelector(state => state.authReducer)
+  const [userInfo, setUserInfo] = useState("")
   const [cookies, setCookie] = useState("")
+  const navigate = useNavigate()
   // const {token} = useAuth()
   const auth = useAuth()
   const token = Cookies.get('token')
@@ -62,7 +68,14 @@ export default function App() {
       // setToken(token)
     }
     console.log('auth', auth)
-  }, [cookies, token, auth])
+    console.log('userEmail', userEmail)
+
+    if(userEmail){
+      setUserInfo(userEmail)
+    }else{
+      // navigate('/admin/login')
+    }
+  }, [])
 
   const routesForPublic = [
     {
@@ -117,17 +130,17 @@ export default function App() {
     <>
       {/* <RouterProvider router={router} /> */}
     {/* <CookiesProvider> */}
-      <Router>
+      {/* <Router> */}
         <ScrollToTop />
         <Routes>
-          {/* Dashboard Layout */}
-          {cookies ?
-          <Route element={<ProtectedRoute token={token} />}>
-            <Route element={<AppLayout user={cookies} />}>
-            <Route index path="/" element={ <Home user={cookies} />} />
 
+          {/* Dashboard Layout */}
+
+          <Route element={<ProtectedRoute user={userInfo} />}>
+            <Route element={<AppLayout user={userInfo} />}>
+            <Route index path="/" element={ <Home user={userInfo} />} />
               {/* Others Page */}
-              <Route path="/profile" element={<UserProfiles user={cookies} />} />
+              <Route path="/profile" element={<UserProfiles user={userInfo} />} />
               <Route path="/calendar" element={<Calendar />} />
               <Route path="/blank" element={<Blank />} />
 
@@ -136,18 +149,18 @@ export default function App() {
 
               {/* Tables */}
               <Route path="/basic-tables" element={<BasicTables />} />
-              <Route path="/products" element={<Products />} />
+              <Route path="/products" element={<Products user={userInfo} />} />
             {/* <Route path="/products" element={<TanStackTable />} /> */}
-              <Route path="/products/:id" element={<ProductDetail />} />
-              <Route path="/products/add" element={<ProductCreate />} />
-              <Route path="/categories" element={<Categories />} />
-              <Route path="/categories/add" element={<CategoryCreate />} />
-              <Route path="/categories/:id" element={<CategoryDetail />} />
-              <Route path="/orders" element={<Orders />} />
-              <Route path="/orders/:id" element={<OrderDetail />} />
-              <Route path="/customers" element={<Customers />} />
-              <Route path="/customers/:id" element={<CustomerDetail />} />
-              <Route path="/order-reports" element={<OrderReports />} />
+              <Route path="/products/:id" element={<ProductDetail user={userInfo} />} />
+              <Route path="/products/add" element={<ProductCreate user={userInfo} />} />
+              <Route path="/categories" element={<Categories user={userInfo} />} />
+              <Route path="/categories/add" element={<CategoryCreate user={userInfo}/>} />
+              <Route path="/categories/:id" element={<CategoryDetail user={userInfo}/>} />
+              <Route path="/orders" element={<Orders user={userInfo}/>} />
+              <Route path="/orders/:id" element={<OrderDetail user={userInfo}/>} />
+              <Route path="/customers" element={<Customers user={userInfo}/>} />
+              <Route path="/customers/:id" element={<CustomerDetail user={userInfo}/>} />
+              <Route path="/order-reports" element={<OrderReports user={userInfo}/>} />
 
               {/* Ui Elements */}
               <Route path="/alerts" element={<Alerts />} />
@@ -163,19 +176,16 @@ export default function App() {
             </Route>
           </Route>
 
-            :
-            <>
-              {/* Auth Layout */}
-              <Route path="/login" element={<SignIn token={token} />} />
-              <Route path="/register" element={<SignUp handleCookie={handleCookie}/>} />
-              {/* Fallback Route */}
-              <Route path="*" element={<NotFound />} />
-            </>
-          }
+          {/* Auth Layout */}
+          <Route path="/admin/login" element={<SignIn user={userInfo} />} />
+          <Route path="/admin/register" element={<SignUp user={userInfo}/>} />
+          <Route path="/admin/reset-password" element={<ResetPassword user={userInfo}/>} />
+          {/* Fallback Route */}
+          <Route path="*" element={<NotFound />} />
 
 
         </Routes>
-      </Router>
+      {/* </Router> */}
     {/* </CookiesProvider> */}
     </>
   );

@@ -234,8 +234,7 @@ export default function ProductCreate() {
 
       const response = await axios.post(`${BASE_URL || 'http://localhost:3030'}/products`, formData, {headers: {
           'Content-Type': 'multipart/form-data',
-
-        }});
+        }, withCredentials: true});
 
         console.log(response)
 

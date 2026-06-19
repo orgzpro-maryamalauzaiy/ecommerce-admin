@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "../../icons";
 import Label from "../form/Label";
@@ -9,8 +9,8 @@ import {toast} from 'react-toastify'
 import axios from "axios";
 import Cookies from "js-cookie"
 import {useAuth} from '../../providers/AuthProvider'
-import {login, loading} from '../../redux/authSlice'
-import { useDispatch } from "react-redux";
+import {login} from '../../redux/authSlice'
+import { useDispatch, useSelector } from "react-redux";
 
 import Cookiee from 'js-cookie'
 
@@ -18,6 +18,7 @@ const BASE_URL = import.meta.env.VITE_SERVER_MODE === 'development' ? import.met
 
 export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
+  const {userInfo, userEmail, loading} = useSelector(state => state.authReducer)
   const [isChecked, setIsChecked] = useState(false);
   const [token, setToken] = useState(Cookies.get('token')|| null)
   const [user, setUser] = useState({
@@ -27,6 +28,23 @@ export default function SignInForm() {
   // const {setToken} = useAuth()
   const dispatch = useDispatch()
   const navigate = useNavigate()
+
+  useEffect(() => {
+
+    console.log('userInfo', userInfo, loading)
+
+    if((!loading && userEmail)){
+        toast.success('Berhasil, Anda berhasil login!.')
+        console.log('loading', loading, token)
+        navigate('/')
+      }
+
+      // if(userEmail){
+      //   navigate('/')
+      // }
+
+
+  }, [loading, userEmail])
 
   const handleLogin = async () => {
     console.log('user', user)
@@ -52,11 +70,6 @@ export default function SignInForm() {
 
       dispatch(login({username: user.email, password: user.password}))
 
-      if(!loading && token){
-        toast.success('Berhasil, Berhasil login!.')
-        console.log('loading', loading, token)
-        navigate('/')
-      }
     } catch (error) {
       console.log('error', error)
 
@@ -65,13 +78,13 @@ export default function SignInForm() {
   return (
     <div className="flex flex-col flex-1">
       <div className="w-full max-w-md pt-10 mx-auto">
-        <Link
+        {/* <Link
           to="/"
           className="inline-flex items-center text-sm text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
         >
           <ChevronLeftIcon className="size-5" />
           Back to dashboard
-        </Link>
+        </Link> */}
       </div>
       <div className="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
         <div>

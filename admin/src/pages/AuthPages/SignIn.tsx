@@ -4,15 +4,16 @@ import AuthLayout from "./AuthPageLayout";
 import SignInForm from "../../components/auth/SignInForm";
 import { useNavigate } from "react-router";
 
-export default function SignIn({token}) {
+export default function SignIn({user}) {
   // const [cookies, setCookies]
   const navigate = useNavigate()
+  
   useEffect(() => {
-    if(token){
-      console.log('token from sign in', token)
+    if(user){
+      console.log('token from sign in', user)
       navigate('/')
     }
-  }, [token])
+  }, [user])
   return (
     <>
       <PageMeta

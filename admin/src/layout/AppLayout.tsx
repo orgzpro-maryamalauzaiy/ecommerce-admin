@@ -3,6 +3,8 @@ import { Outlet } from "react-router";
 import AppHeader from "./AppHeader";
 import Backdrop from "./Backdrop";
 import AppSidebar from "./AppSidebar";
+import AppNavbar from "./AppNavbar"
+import { ToastContainer } from "react-toastify";
 
 const LayoutContent: React.FC = ({user}) => {
   const { isExpanded, isHovered, isMobileOpen } = useSidebar();
@@ -20,6 +22,7 @@ const LayoutContent: React.FC = ({user}) => {
       >
         <AppHeader user={user} />
         <div className="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
+          <AppNavbar/>
           <Outlet user={user} />
         </div>
       </div>
@@ -29,9 +32,13 @@ const LayoutContent: React.FC = ({user}) => {
 
 const AppLayout: React.FC = ({user}) => {
   return (
-    <SidebarProvider>
-      <LayoutContent user={user} />
-    </SidebarProvider>
+    <>
+      <SidebarProvider>
+        <LayoutContent user={user} />
+        <ToastContainer style={{zIndex: 2000}} hideProgressBar={true} />
+      </SidebarProvider>
+    </>
+
   );
 };
 

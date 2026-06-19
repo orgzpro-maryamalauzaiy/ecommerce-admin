@@ -4,6 +4,7 @@ import { Modal } from "../ui/modal";
 import Button from "../ui/button/Button";
 import Input from "../form/input/InputField";
 import Label from "../form/Label";
+import { EyeCloseIcon, EyeIcon } from '../../icons';
 import { toast } from "react-toastify";
 import axios from "axios";
 
@@ -11,6 +12,8 @@ const BASE_URL = import.meta.env.VITE_SERVER_MODE === 'development' ? import.met
 
 export default function UserAddressCard({token}) {
   const { isOpen, openModal, closeModal } = useModal();
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [user, setUser] = useState({
       // full_name: "",
       // email: "",
@@ -75,7 +78,7 @@ export default function UserAddressCard({token}) {
     console.log("Saving changes...");
     try {
       console.log('password', user.password)
-      await axios.patch(`${BASE_URL}/auth/reset-password`, {password: user.password}, {withCredentials: true})
+      await axios.patch(`${BASE_URL}/auth/change-password`, {password: user.password}, {withCredentials: true})
                   .then(result => {
                     console.log('result', result)
                     if(result.status === 200){
@@ -185,16 +188,43 @@ export default function UserAddressCard({token}) {
               <div className="grid grid-cols-1 gap-x-6 gap-y-5 lg:grid-cols-2">
                 <div>
                   <Label>Password</Label>
-                  <Input type="password" value={user.password} onChange={(e) => handleFormData('password', e.target.value)} />
+                  <div className="relative">
+                    <Input type={showPassword ? "text" : "password"} value={user.password} onChange={(e) => handleFormData('password', e.target.value)} />
+                    <span
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2"
+                    >
+                      {showPassword ? (
+                        <EyeIcon className="fill-gray-500 dark:fill-gray-400 size-5" />
+                      ) : (
+                        <EyeCloseIcon className="fill-gray-500 dark:fill-gray-400 size-5" />
+                      )}
+                    </span>
+                  </div>
                 </div>
 
                 <div>
                   <Label>Confirm Password</Label>
-                  <Input type="password" value={confirm_password} onChange={(e) => setConfirmPassword(e.target.value)}/>
+                  <div className="relative">
+                    <Input type={showPassword ? "text" : "password"} value={confirm_password} onChange={(e) => setConfirmPassword(e.target.value)}/>
+                    <span
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      className="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2"
+                    >
+                      {showConfirmPassword ? (
+                        <EyeIcon className="fill-gray-500 dark:fill-gray-400 size-5" />
+                      ) : (
+                        <EyeCloseIcon className="fill-gray-500 dark:fill-gray-400 size-5" />
+                      )}
+                    </span>
+                  </div>
                   {/* setUser({...user, confirm_password: e.target.value}) */}
-                  {error.error && (
-                    <span className="text-red-400 text-sm">{error.message} </span>
+                  {confirm_password && confirm_password != user.password && (
+                    <span className="text-red-400 text-sm">Password dan konfirmasi password tidak sama. </span>
                   )}
+                  {/* {error.error && (
+                    <span className="text-red-400 text-sm">{error.message} </span>
+                  )} */}
                 </div>
 
                 {/* <div>
@@ -212,7 +242,7 @@ export default function UserAddressCard({token}) {
               <Button size="sm" variant="outline" onClick={closeModal}>
                 Close
               </Button>
-              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+              <button type='button' className="flex items-center justify-center px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
                 onClick={() => handleSave()}
               >
                 Save

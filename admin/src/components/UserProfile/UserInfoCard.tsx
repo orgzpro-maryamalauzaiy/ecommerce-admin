@@ -56,7 +56,7 @@ export default function UserInfoCard({token}) {
                     if(result === 200){
                       setUser({
                         // full_name: result.data.data.full_name,
-                        email: result.data.data.email,
+                        // email: result.data.data.email,
                         phone_number: result.data.data.phone_number,
                         avatar: result.data.avatar,
                         // password: result.data.data.password
@@ -211,7 +211,8 @@ export default function UserInfoCard({token}) {
 
                   <div className="col-span-2 lg:col-span-1">
                     <Label>Email Address</Label>
-                    <Input type="text" value={user.email} onChange={(e) => setUser({...user, email: e.target.value})} />
+                    <Input type="text" value={user.email} onChange={(e) => setUser({...user, email: e.target.value})} disabled/>
+                    <span className="text-xs text-amber-400">Email cann't edited, please contact admin for changed.</span>
                   </div>
 
                   <div className="col-span-2 lg:col-span-1">
@@ -230,7 +231,7 @@ export default function UserInfoCard({token}) {
               <Button size="sm" variant="outline" onClick={closeModal}>
                 Close
               </Button>
-              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+              <button type='button' className="flex items-center justify-center px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
                 onClick={() => handleSave()}
               >
                 Save

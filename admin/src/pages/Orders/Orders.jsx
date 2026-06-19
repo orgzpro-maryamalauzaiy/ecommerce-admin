@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 // import NewDataTable from "../../components/Tables/NewDatatables";
 import TanStackTable from "../../components/tables/TanStackTable.js"
 import { data } from "../../utils/orders.jsx";
+import OrderHeader from "../../components/header/OrderHeader.jsx";
 // import { toast } from "react-toastify";
 // import supabase from "configs/supabase.js";
 
@@ -26,6 +27,7 @@ const Orders = () => {
   return (
     <>
       <div className="flex flex-wrap">
+        <OrderHeader/>
         {/* <div className="w-full mb-12 px-4">
           <CardTable />
         </div>

@@ -345,7 +345,7 @@ export default function CategoryCreate() {
   };
 
   return (
-    <ComponentCard title="Create New categories">
+    <ComponentCard title="Tambah Kategori">
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Image Upload */}
         {/* <div>
@@ -445,7 +445,7 @@ export default function CategoryCreate() {
         {/* categories Name */}
         <div>
           <Label htmlFor="name">
-            categories Name <span className="text-red-500">*</span>
+            Nama <span className="text-red-500">*</span>
           </Label>
           <Input
             type="text"
@@ -453,9 +453,9 @@ export default function CategoryCreate() {
             name="name"
             value={categories.name}
             onChange={handleInputChange}
-            placeholder="Enter categories name"
+            placeholder=""
             // required
-            disabled={isUploading}
+            // disabled={isUploading}
           />
         </div>
 
@@ -488,7 +488,7 @@ export default function CategoryCreate() {
             className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             // disabled={isUploading || !categories.image}
           >
-            {isUploading ? `Uploading... ${uploadProgress}%` : 'Create categories'}
+            Simpan
           </button>
         </div>
       </form>
