@@ -85,6 +85,7 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
   const [isEditing, setIsEditing] = useState<boolean>(mode === 'edit');
   const [activeTab, setActiveTab] = useState<'details' | 'items' | 'payment'>('details');
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
+  const [subtotal, setSubtotal] = useState(0)
 
   const [order, setOrder] = useState<Order>({
     invoice_number: "",
@@ -117,8 +118,22 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
     if ((mode === 'view' || mode === 'edit') && id) {
       fetchOrder();
     }
+
+    if(subtotal == 0){
+      let subtotal = 0
+      order.items.map(item => {
+        subtotal += (item.price * item.quantity)
+
+        console.log('subtotal', subtotal)
+      })
+
+      setSubtotal(subtotal)
+      // order.subtotal = subtotal
+    }
+
+    console.log(subtotal)
     // order.items.map(item => item.price )
-  }, [id, mode, order.items]);
+  }, [id, mode, subtotal]);
 
   const fetchOrder = async () => {
     setIsLoading(true);
@@ -243,13 +258,13 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
         {/* Header */}
         <div className="flex justify-between items-start mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Order Details</h1>
+            <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Detail Pesanan</h1>
             <p className="text-gray-500 dark:text-gray-400 mt-1">
-              Order #{order.invoice_number}
+              Pesanan #{order.invoice_number}
             </p>
           </div>
           <div className="flex gap-3">
-            <button
+            {/* <button
               onClick={() => setIsEditing(true)}
               className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
@@ -257,12 +272,12 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
               </svg>
               Edit Order
-            </button>
+            </button> */}
             <button
               onClick={() => navigate('/orders')}
               className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors dark:border-gray-700"
             >
-              Back to Orders
+              Kembali
             </button>
           </div>
         </div>
@@ -270,7 +285,7 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
         {/* Status Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
-            <p className="text-sm text-gray-500 dark:text-gray-400">Order Status</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Status Pesanan</p>
             <div className="flex items-center justify-between mt-1">
               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(order.order_status, 'order')}`}>
                 {order.order_status?.toUpperCase()}
@@ -278,7 +293,7 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
             </div>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
-            <p className="text-sm text-gray-500 dark:text-gray-400">Payment Status</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Status Pembayaran</p>
             <div className="flex items-center justify-between mt-1">
               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(order.payment_status, 'payment')}`}>
                 {order.payment_status?.toUpperCase()}
@@ -286,11 +301,11 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
             </div>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
-            <p className="text-sm text-gray-500 dark:text-gray-400">Total Amount</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Total Pesanan</p>
             <p className="text-xl font-bold text-gray-800 dark:text-white">{formatCurrency(order.total_price)}</p>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
-            <p className="text-sm text-gray-500 dark:text-gray-400">Order Date</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Tanggal Pesanan</p>
             <p className="text-sm font-medium text-gray-800 dark:text-white">{formatDate(order.created_at)}</p>
           </div>
         </div>
@@ -430,7 +445,7 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
                 <tfoot className="bg-gray-50 dark:bg-gray-700">
                   <tr>
                     <td colSpan={3} className="px-6 py-3 text-right font-medium text-gray-600 dark:text-gray-300">Subtotal:</td>
-                    <td className="px-6 py-3 font-medium text-gray-800 dark:text-white">{formatCurrency(order.subtotal)}</td>
+                    <td className="px-6 py-3 font-medium text-gray-800 dark:text-white">{formatCurrency(order.total_price - order.admin_fee)}</td>
                   </tr>
                   <tr>
                     {/* <td colSpan={3} className="px-6 py-3 text-right font-medium text-gray-600 dark:text-gray-300">Shipping Cost:</td>
