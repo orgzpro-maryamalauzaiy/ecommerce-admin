@@ -1,0 +1,1 @@
+export const prod = import.meta.process.env.REACT_APP_PROD_SERVER
