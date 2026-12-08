@@ -8,6 +8,12 @@ import {
   useReactTable,
   ColumnDef,
 } from "@tanstack/react-table";
+import { useModal } from "../../hooks/useModal";
+import { Modal } from "../ui/modal";
+import Button from "../ui/button/Button";
+import Input from "../form/input/InputField";
+import Label from "../form/Label";
+// import Modal from "../../components/Modals/Modal";
 import { Link } from "react-router";
 import axios from "axios";
 import { useNavigate } from "react-router";
@@ -43,6 +49,22 @@ const TanStackTable = ({uri1}) => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
+  const { isOpen, openModal, closeModal } = useModal();
+
+  const [form_data, setFormData] = useState({
+        request_withdraw: "",
+        bank_name: "",
+        account_number: "",
+        account_name: "",
+        total_debit: "",
+				last_balance: 0,
+        admin_fee: 0
+    })
+
+	const [current_balance, setCurrentBalance] = useState(0)
+
+	const [errorRequestWithdraw, setErrorRequestWithdraws] = useState("")
+
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -58,10 +80,72 @@ const TanStackTable = ({uri1}) => {
     if(uri1 == 'customers'){
       getCustomerColumns()
     }
+    if(uri1 == 'balances'){
+      getBalanceColumns()
+    }
     if(uri1 == 'order-reports'){
       getOrderReportColumns()
     }
   }, [uri1])
+
+  useEffect(() => {
+
+		getCurrentAdminFee()
+
+		getCurrentBalance()
+
+		if(form_data['request_withdraw']){
+			form_data['total_debit'] = !errorRequestWithdraw? form_data['request_withdraw'] - form_data['admin_fee'] : 0
+
+
+			if(data.length == 0){
+
+				const order_balance = current_balance - form_data['total_debit']
+				// const cash_flow_balance = form_data['last_balance'] - form_data['total_debit']
+
+				console.log('current_balance', current_balance)
+				// if(order_balance == cash_flow_balance){
+
+					form_data['last_balance'] = order_balance
+					form_data['last_debit'] = form_data['last_balance']
+
+				// }
+
+			}else{
+				const cash_flow_balance = form_data['last_balance'] - form_data['total_debit']
+
+				form_data['last_balance'] = cash_flow_balance
+				form_data['last_debit'] = form_data['last_balance']
+			}
+		}
+
+	}, [form_data.admin_fee, form_data.request_withdraw])
+
+	const getCurrentBalance = async () => {
+		try {
+
+			await axios.get(`${BASE_URL}/balances/total`, {withCredentials: true})
+                  .then(result => {
+                    if (result.status == 200 ){
+                      setCurrentBalance(result.data.data.balance)
+                    }
+                  })
+                  .catch(error => {
+                    toast.error("Failed, Failed when get current balance:", error)
+                  })
+
+		} catch (error) {
+			toast.error('Failed, Failed when get current balance')
+		}
+	}
+
+	const getCurrentAdminFee = () => {
+		try {
+			form_data.admin_fee = 4000
+		} catch (error) {
+
+		}
+	}
 
   const getProductColumns = () => {
 
@@ -163,12 +247,12 @@ const TanStackTable = ({uri1}) => {
         {
           accessorKey: "total_price",
           header: "Total Harga",
-          cell: (info) => <span>{info.getValue() as string || '-' as string}</span>,
+          cell: (info) => <span>{formatCurrency(info.getValue(), 'IDR') as string || '-' as string}</span>,
         },
         {
           accessorKey: "order_status",
           header: "Status Pesanan",
-          cell: (info) => <span className={`border ${info.getValue() as string == 'success'? 'bg-green-400' : info.getValue() as string == 'pending'? 'bg-yellow-400' : 'bg-rose-400'} rounded-4xl `}>{info.getValue() as string}</span>,
+          cell: (info) => <span className={`border ${info.getValue() as string == 'success'? 'bg-green-400' : info.getValue() as string == 'pending'? 'bg-yellow-400' : 'bg-rose-400'} rounded-4xl px-2 py-3`}>{info.getValue()?.toUpperCase() as string}</span>,
           // cell: (info) => <span>{info.getValue() as string || '-' as string}</span>,
         },
         {
@@ -265,6 +349,90 @@ const TanStackTable = ({uri1}) => {
           cell: (info) => <>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 mb-2 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
                     onClick={() => navigate('/customers/' + info.getValue() as string)}
+                  >
+                    Detail
+              </button>
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+                    onClick={() => deleteItem(info.getValue() as string)}
+                  >
+                    Hapus
+              </button>
+          </>,
+        },
+        // {
+        //   accessorKey: "originalPrice",
+        //   header: "Original Price",
+        //   cell: (info) => <span>{formatCurrency(info.getValue() || 0, 'IDR') as string}</span>,
+        // },
+        // {
+        //   accessorKey: "discount",
+        //   header: "Discount",
+        //   cell: (info) => <span>{info.getValue() as number || 0 as number}</span>,
+        // },
+        // {
+        //   accessorKey: "bgColor",
+        //   header: "Background Color",
+        //   cell: (info) => <span>{info.getValue() as string || '-' as string}</span>,
+        // }
+      ]
+
+    )
+
+  }
+  const getBalanceColumns = () => {
+
+    setColumns(
+      [
+        {
+          id: "withdraw_number",
+          header: "Nomor Penarikan",
+          cell: (info) => <span>{info.getValue() as string}</span>,
+        },
+        {
+          accessorKey: "last_balance",
+          header: "Saldo Terakhir",
+          cell: (info) => <span>{info.getValue() as string}</span>,
+          // <Link to={`/customers/${info.getValue('id') as string}`}>{info.getValue('id') as string}</Link>
+        },
+        {
+          accessorKey: "last_debit",
+          header: "Debit Terakhir",
+          cell: (info) => <span>{info.getValue() as string}</span>,
+          // <Link to={`/customers/${info.getValue('id') as string}`}>{info.getValue('id') as string}</Link>
+        },
+        {
+          accessorKey: "admin_fee",
+          header: "Biaya Admin",
+          cell: (info) => <span>{info.getValue() as string}</span>,
+          // <Link to={`/customers/${info.getValue('id') as string}`}>{info.getValue('id') as string}</Link>
+        },
+        {
+          accessorKey: "total_debit",
+          header: "Tota Debit",
+          cell: (info) => <span>{info.getValue() as string}</span>,
+          // <Link to={`/customers/${info.getValue('id') as string}`}>{info.getValue('id') as string}</Link>
+        },
+        {
+          accessorKey: "withdraw_form",
+          header: "Formulir Penarikan",
+          cell: (info) => <span>{info.getValue() as string}</span>,
+        },
+        {
+          accessorKey: "transfer_eviden",
+          header: "Bukti Transfer",
+          cell: (info) => <span>{info.getValue() as string || '-' as string}</span>,
+        },
+        {
+          accessorKey: "is_complete",
+          header: "Status Penarikan",
+          cell: (info) => <span className={`border ${info.getValue() as string == 'success'? 'bg-green-400' : info.getValue() as string == 'pending'? 'bg-yellow-400' : 'bg-rose-400'} rounded-4xl `}>{info.getValue() as string}</span>,
+        },
+        {
+          accessorKey: "id",
+          header: "Aksi",
+          cell: (info) => <>
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 mb-2 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+                    onClick={() => navigate('/balances/' + info.getValue() as string)}
                   >
                     Detail
               </button>
@@ -610,7 +778,15 @@ const TanStackTable = ({uri1}) => {
       setIsLoading(true);
       setError(null);
 
-      const response = await axios.get(`${BASE_URL}/${uri}`);
+      let response;
+
+      if (uri !== 'balances'){
+        response = await axios.get(`${BASE_URL}/${uri}`);
+
+      }else{
+        response = await axios.get(`${BASE_URL}/${uri}`, {withCredentials: true});
+      }
+
 
       if (response.status === 200) {
         console.log('response', response)
@@ -618,6 +794,7 @@ const TanStackTable = ({uri1}) => {
           setData(response.data.data);
         }
       }
+
     } catch (error) {
       console.error("Error fetching data:", error);
       setError("Failed to fetch data. Please try again.");
@@ -707,6 +884,49 @@ const TanStackTable = ({uri1}) => {
     }
   }
 
+  const addNewItem = (type = null) => {
+		try {
+			if(!type){
+        navigate(`/${uri1}/add`)
+
+			}else{
+        setModalOpen(true)
+      }
+		} catch (error) {
+
+		}
+	}
+
+  const handleRequestWithdraw = async () => {
+		try {
+			console.log('form_data', form_data)
+
+			if(current_balance <= form_data['total_debit']){
+
+				const { data: orgz_cash_flows, error } = await supabase
+																.from('orgz_cash_flows')
+																.insert([
+																	form_data
+																])
+																.select()
+
+				if(orgz_cash_flows){
+					console.log('data withdraw', orgz_cash_flows)
+					toast.success('Berhasil, Berhasil menambahkan penarikan. Mohon tunggu jawaban admin melalui WhatsApp')
+					data.push(orgz_cash_flows)
+					setModalOpen(false)
+				}
+			}else{
+				toast.error('Gagal, Gagal menambahkan data penarikan')
+				return
+			}
+
+
+		} catch (error) {
+			toast.error('Gagal, Gagal menambahkan penarikan')
+		}
+	}
+
   useEffect(() => {
     if(uri1){
       getProducts(uri1);
@@ -792,11 +1012,12 @@ const TanStackTable = ({uri1}) => {
         </div>
         <DownloadBtn data={data} fileName="peoples" />
         <button
-          onClick={() => navigate(`/${uri1}/add`)}
+          // onClick={() => navigate(`/${uri1}/add`)}
+          onClick={addNewItem}
           className="px-4 py-2 ml-3 text-base bg-indigo-600 rounded hover:bg-indigo-700 transition-colors"
         >
           Tambah
-    </button>
+        </button>
       </div>
 
       <div className="overflow-x-auto">
@@ -913,6 +1134,105 @@ const TanStackTable = ({uri1}) => {
       <div className="mt-4 text-sm text-gray-400">
         Showing {table.getRowModel().rows.length} of {data.length} total rows
       </div>
+
+      <Modal isOpen={isOpen} onClose={closeModal} className="max-w-[700px] m-4">
+        <div className="relative w-full p-4 overflow-y-auto bg-white no-scrollbar rounded-3xl dark:bg-gray-900 lg:p-11">
+          <div className="px-2 pr-14">
+            <h4 className="mb-2 text-2xl font-semibold text-gray-800 dark:text-white/90">
+              Edit Kredensial Akun
+            </h4>
+            <p className="mb-6 text-sm text-gray-500 dark:text-gray-400 lg:mb-7">
+              {/* Update your details to keep your profile up-to-date. */}
+            </p>
+          </div>
+          <form className="flex flex-col">
+            <div className="px-2 overflow-y-auto custom-scrollbar">
+              <div className="grid grid-cols-1 gap-x-6 gap-y-5 lg:grid-cols-2">
+                <div>
+                  <Label>Password</Label>
+                  <div className="relative">
+                    <Input type="text" onChange={(e) => handleFormData('request_withdraw', e.target.value)} />
+                  </div>
+                </div>
+                <div>
+                  <Label>Password</Label>
+                  <div className="relative">
+                    <Input type="text" onChange={(e) => handleFormData('bank_name', e.target.value)} />
+                  </div>
+                </div>
+                <div>
+                  <Label>Password</Label>
+                  <div className="relative">
+                    <Input type="text" onChange={(e) => handleFormData('account_name', e.target.value)} />
+                  </div>
+                </div>
+                <div>
+                  <Label>Password</Label>
+                  <div className="relative">
+                    <Input type="text" onChange={(e) => handleFormData('account_number', e.target.value)} />
+                  </div>
+                </div>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <p className='text-sm font-medium'>
+                        Biaya Admin
+                    </p>
+                    <p className='text-sm p-2 bg-green-400 rounded-md'>
+                        {formatCurrency(form_data.admin_fee, 'IDR')}
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <div className="flex items-center justify-between">
+                      <p className='text-sm'>
+                          Total Request
+                      </p>
+                      <p className='text-2xl'>
+                          {`${formatCurrency(form_data['request_withdraw'] && !errorRequestWithdraw?form_data.request_withdraw - form_data.admin_fee : 0, 'IDR')}`}
+                      </p>
+                  </div>
+                </div>
+                {/* <div>
+                  <Label>Password</Label>
+                  <div className="relative">
+                    <Input type={showPassword ? "text" : "password"} value={user.password} onChange={(e) => handleFormData('password', e.target.value)} />
+                    <span
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2"
+                    >
+                      {showPassword ? (
+                        <EyeIcon className="fill-gray-500 dark:fill-gray-400 size-5" />
+                      ) : (
+                        <EyeCloseIcon className="fill-gray-500 dark:fill-gray-400 size-5" />
+                      )}
+                    </span>
+                  </div>
+                </div> */}
+
+                {/* <div>
+                  <Label>Postal Code</Label>
+                  <Input type="text" value="ERT 2489" />
+                </div>
+
+                <div>
+                  <Label>TAX ID</Label>
+                  <Input type="text" value="AS4568384" />
+                </div> */}
+              </div>
+            </div>
+            <div className="flex items-center gap-3 px-2 mt-6 lg:justify-end">
+              <Button size="sm" variant="outline" onClick={closeModal}>
+                Close
+              </Button>
+              <button type='button' className="flex items-center justify-center px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+                onClick={() => handleRequestWithdraw()}
+              >
+                Save
+              </button>
+            </div>
+          </form>
+        </div>
+      </Modal>
     </div>
   );
 };
