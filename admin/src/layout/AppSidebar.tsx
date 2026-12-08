@@ -14,12 +14,16 @@ import {
   PlugInIcon,
   TableIcon,
   UserCircleIcon,
+<<<<<<< HEAD
   GroupIcon
 } from "../icons";
 import { FaBasketShopping } from "react-icons/fa6";
 import { MdOutlineCategory } from "react-icons/md"
 import { AiOutlineProduct} from "react-icons/ai"
 import { LuWalletMinimal} from "react-icons/lu"
+=======
+} from "../icons";
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 import { useSidebar } from "../context/SidebarContext";
 import SidebarWidget from "./SidebarWidget";
 
@@ -34,39 +38,62 @@ const navItems: NavItem[] = [
   {
     icon: <GridIcon />,
     name: "Dashboard",
+<<<<<<< HEAD
     path: "/"
     // subItems: [{ name: "Ecommerce", path: "/", pro: false }],
   },
   {
     icon: <AiOutlineProduct />,
+=======
+    subItems: [{ name: "Ecommerce", path: "/", pro: false }],
+  },
+  {
+    icon: <UserCircleIcon />,
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
     name: "Produk",
     path: "/products",
   },
   {
+<<<<<<< HEAD
     icon: <MdOutlineCategory />,
+=======
+    icon: <UserCircleIcon />,
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
     name: "Kategori",
     path: "/categories",
   },
   {
+<<<<<<< HEAD
     icon: <FaBasketShopping />,
+=======
+    icon: <UserCircleIcon />,
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
     name: "Pemesanan",
     path: "/orders",
   },
   {
+<<<<<<< HEAD
     icon: <GroupIcon />,
+=======
+    icon: <UserCircleIcon />,
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
     name: "Pelanggan",
     path: "/customers",
   },
   {
+<<<<<<< HEAD
     icon: <LuWalletMinimal />,
     name: "Keuangan",
     path: "/balances",
   },
   {
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
     icon: <UserCircleIcon />,
     name: "User Profile",
     path: "/profile",
   },
+<<<<<<< HEAD
   // {
   //   icon: <CalenderIcon />,
   //   name: "Calendar",
@@ -121,6 +148,62 @@ const othersItems: NavItem[] = [
   //     { name: "Sign Up", path: "/signup", pro: false },
   //   ],
   // },
+=======
+  {
+    icon: <CalenderIcon />,
+    name: "Calendar",
+    path: "/calendar",
+  },
+  {
+    name: "Forms",
+    icon: <ListIcon />,
+    subItems: [{ name: "Form Elements", path: "/form-elements", pro: false }],
+  },
+  {
+    name: "Tables",
+    icon: <TableIcon />,
+    subItems: [{ name: "Basic Tables", path: "/basic-tables", pro: false }],
+  },
+  {
+    name: "Pages",
+    icon: <PageIcon />,
+    subItems: [
+      { name: "Blank Page", path: "/blank", pro: false },
+      { name: "404 Error", path: "/error-404", pro: false },
+    ],
+  },
+];
+
+const othersItems: NavItem[] = [
+  {
+    icon: <PieChartIcon />,
+    name: "Charts",
+    subItems: [
+      { name: "Line Chart", path: "/line-chart", pro: false },
+      { name: "Bar Chart", path: "/bar-chart", pro: false },
+    ],
+  },
+  {
+    icon: <BoxCubeIcon />,
+    name: "UI Elements",
+    subItems: [
+      { name: "Alerts", path: "/alerts", pro: false },
+      { name: "Avatar", path: "/avatars", pro: false },
+      { name: "Badge", path: "/badge", pro: false },
+      { name: "Buttons", path: "/buttons", pro: false },
+      { name: "Images", path: "/images", pro: false },
+      { name: "Videos", path: "/videos", pro: false },
+    ],
+  },
+  {
+    icon: <PlugInIcon />,
+    name: "Authentication",
+    subItems: [
+      { name: "Sign In", path: "/signin", pro: false },
+      { name: "Sign Up", path: "/signup", pro: false },
+    ],
+  },
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 ];
 
 const AppSidebar: React.FC = ({user}) => {
@@ -381,7 +464,11 @@ const AppSidebar: React.FC = ({user}) => {
               </h2>
               {renderMenuItems(navItems, "main")}
             </div>
+<<<<<<< HEAD
             {/* <div className="">
+=======
+            <div className="">
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
               <h2
                 className={`mb-4 text-xs uppercase flex leading-[20px] text-gray-400 ${
                   !isExpanded && !isHovered
@@ -396,10 +483,17 @@ const AppSidebar: React.FC = ({user}) => {
                 )}
               </h2>
               {renderMenuItems(othersItems, "others")}
+<<<<<<< HEAD
             </div> */}
           </div>
         </nav>
         {/* {isExpanded || isHovered || isMobileOpen ? <SidebarWidget /> : null} */}
+=======
+            </div>
+          </div>
+        </nav>
+        {isExpanded || isHovered || isMobileOpen ? <SidebarWidget /> : null}
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
       </div>
     </aside>
   );

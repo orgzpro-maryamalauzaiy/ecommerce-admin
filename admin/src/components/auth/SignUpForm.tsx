@@ -11,14 +11,21 @@ const BASE_URL = import.meta.env.VITE_SERVER_MODE === 'development'? import.meta
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
+<<<<<<< HEAD
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   const [isChecked, setIsChecked] = useState(false);
   const [user, setUser] = useState({
     "full_name": "",
     "email": "",
     "phone_number": "",
+<<<<<<< HEAD
     "password": "",
     "confirm_password": ""
+=======
+    "password": ""
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   })
   const navigate = useNavigate()
 
@@ -26,9 +33,13 @@ export default function SignUpForm() {
     console.log('user', user)
     try {
 
+<<<<<<< HEAD
       const { confirm_password, ...user_data } = user
 
       await axios.post(`${BASE_URL}/auth/register`, user_data)
+=======
+      await axios.post(`${BASE_URL}/auth/register`, user)
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                   .then(result => {
                     console.log('result', result)
                     if(result.status === 200){
@@ -45,18 +56,27 @@ export default function SignUpForm() {
   return (
     <div className="flex flex-col flex-1 w-full overflow-y-auto lg:w-1/2 no-scrollbar">
       <div className="w-full max-w-md mx-auto mb-5 sm:pt-10">
+<<<<<<< HEAD
         {/* <Link
+=======
+        <Link
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
           to="/"
           className="inline-flex items-center text-sm text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
         >
           <ChevronLeftIcon className="size-5" />
           Back to dashboard
+<<<<<<< HEAD
         </Link> */}
+=======
+        </Link>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
       </div>
       <div className="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
         <div>
           <div className="mb-5 sm:mb-8">
             <h1 className="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
+<<<<<<< HEAD
               Register
             </h1>
             <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -65,6 +85,16 @@ export default function SignUpForm() {
           </div>
           <div>
             {/* <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5">
+=======
+              Sign Up
+            </h1>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Enter your email and password to sign up!
+            </p>
+          </div>
+          <div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5">
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
               <button className="inline-flex items-center justify-center gap-3 py-3 text-sm font-normal text-gray-700 transition-colors bg-gray-100 rounded-lg px-7 hover:bg-gray-200 hover:text-gray-800 dark:bg-white/5 dark:text-white/90 dark:hover:bg-white/10">
                 <svg
                   width="20"
@@ -105,8 +135,13 @@ export default function SignUpForm() {
                 </svg>
                 Sign up with X
               </button>
+<<<<<<< HEAD
             </div> */}
             {/* <div className="relative py-3 sm:py-5">
+=======
+            </div>
+            <div className="relative py-3 sm:py-5">
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-gray-200 dark:border-gray-800"></div>
               </div>
@@ -115,10 +150,30 @@ export default function SignUpForm() {
                   Or
                 </span>
               </div>
+<<<<<<< HEAD
             </div> */}
             <form>
               <div className="space-y-5">
                 {/* <div className="grid grid-cols-1 gap-5 sm:grid-cols-2"> */}
+=======
+            </div>
+            <form>
+              <div className="space-y-5">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  {/* <!-- First Name --> */}
+                  <div className="sm:col-span-1">
+                    <Label>
+                      First Name<span className="text-error-500">*</span>
+                    </Label>
+                    <Input
+                      type="text"
+                      id="full_name"
+                      name="full_name"
+                      placeholder="Enter your full name"
+                      onChange={(e) => setUser({...user, full_name: e.target.value})}
+                    />
+                  </div>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                   {/* <!-- Last Name --> */}
                   {/* <div className="sm:col-span-1">
                     <Label>
@@ -132,6 +187,7 @@ export default function SignUpForm() {
                       onChange={(e) => setUser({...user, full_name: e.target.value})}
                     />
                   </div> */}
+<<<<<<< HEAD
                 {/* </div> */}
                 {/* <!-- First Name --> */}
                 <div className="sm:col-span-1">
@@ -145,6 +201,8 @@ export default function SignUpForm() {
                     placeholder="Enter your full name"
                     onChange={(e) => setUser({...user, full_name: e.target.value})}
                   />
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                 </div>
                 {/* <!-- Email --> */}
                 <div>
@@ -195,6 +253,7 @@ export default function SignUpForm() {
                     </span>
                   </div>
                 </div>
+<<<<<<< HEAD
                 {/* <!-- Confirm Password --> */}
                 <div>
                   <Label>
@@ -221,6 +280,8 @@ export default function SignUpForm() {
                     )}
                   </div>
                 </div>
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                 {/* <!-- Checkbox --> */}
                 <div className="flex items-center gap-3">
                   <Checkbox

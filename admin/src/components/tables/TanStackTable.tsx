@@ -8,12 +8,15 @@ import {
   useReactTable,
   ColumnDef,
 } from "@tanstack/react-table";
+<<<<<<< HEAD
 import { useModal } from "../../hooks/useModal";
 import { Modal } from "../ui/modal";
 import Button from "../ui/button/Button";
 import Input from "../form/input/InputField";
 import Label from "../form/Label";
 // import Modal from "../../components/Modals/Modal";
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 import { Link } from "react-router";
 import axios from "axios";
 import { useNavigate } from "react-router";
@@ -49,6 +52,7 @@ const TanStackTable = ({uri1}) => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
+<<<<<<< HEAD
   const { isOpen, openModal, closeModal } = useModal();
 
   const [form_data, setFormData] = useState({
@@ -65,6 +69,8 @@ const TanStackTable = ({uri1}) => {
 
 	const [errorRequestWithdraw, setErrorRequestWithdraws] = useState("")
 
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -80,14 +86,18 @@ const TanStackTable = ({uri1}) => {
     if(uri1 == 'customers'){
       getCustomerColumns()
     }
+<<<<<<< HEAD
     if(uri1 == 'balances'){
       getBalanceColumns()
     }
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
     if(uri1 == 'order-reports'){
       getOrderReportColumns()
     }
   }, [uri1])
 
+<<<<<<< HEAD
   useEffect(() => {
 
 		getCurrentAdminFee()
@@ -147,6 +157,8 @@ const TanStackTable = ({uri1}) => {
 		}
 	}
 
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   const getProductColumns = () => {
 
     setColumns(
@@ -158,7 +170,11 @@ const TanStackTable = ({uri1}) => {
         },
         {
           accessorKey: "type",
+<<<<<<< HEAD
           header: "Tipe",
+=======
+          header: "Jenis",
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
           cell: (info) => <span>{info.getValue() as string || '-' as string}</span>,
         },
         {
@@ -183,26 +199,45 @@ const TanStackTable = ({uri1}) => {
           cell: (info) => <span>{formatCurrency(info.getValue(), 'IDR') as string || '-' as string}</span>,
         },
         {
+<<<<<<< HEAD
           accessorKey: "category_name",
           header: "Kategori",
+=======
+          accessorKey: "Sub Category",
+          header: "subcategory_name",
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
           cell: (info) => <span>{info.getValue() as string || '-' as string}</span>,
         },
         {
           accessorKey: "views",
+<<<<<<< HEAD
           header: "Jumlah Dilihat",
+=======
+          header: "Views",
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
           cell: (info) => <span>{info.getValue() as number || '-' as string}</span>,
         },
         {
           accessorKey: "id",
+<<<<<<< HEAD
           header: "Aksi",
           cell: (info) => <>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 mb-2 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+=======
+          header: "Action",
+          cell: (info) => <>
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                     onClick={() => navigate('/products/' + info.getValue() as string)}
                   >
                     Detail
               </button>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+<<<<<<< HEAD
                     onClick={() => deleteProduct(info.getValue())}
+=======
+                    onClick={() => deleteItem()}
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                   >
                     Hapus
               </button>
@@ -245,21 +280,37 @@ const TanStackTable = ({uri1}) => {
           cell: (info) => <span>{info.getValue() as string || '-' as string}</span>,
         },
         {
+<<<<<<< HEAD
           accessorKey: "total_price",
           header: "Total Harga",
           cell: (info) => <span>{formatCurrency(info.getValue(), 'IDR') as string || '-' as string}</span>,
+=======
+          accessorKey: "Total Harga",
+          header: "total_price",
+          cell: (info) => <span>{info.getValue() as string || '-' as string}</span>,
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
         },
         {
           accessorKey: "order_status",
           header: "Status Pesanan",
+<<<<<<< HEAD
           cell: (info) => <span className={`border ${info.getValue() as string == 'success'? 'bg-green-400' : info.getValue() as string == 'pending'? 'bg-yellow-400' : 'bg-rose-400'} rounded-4xl px-2 py-3`}>{info.getValue()?.toUpperCase() as string}</span>,
+=======
+          cell: (info) => <span className={`border ${info.getValue() as string == 'success'? 'bg-green-400' : info.getValue() as string == 'pending'? 'bg-yellow-400' : 'bg-rose-400'} rounded-4xl `}>{info.getValue() as string}</span>,
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
           // cell: (info) => <span>{info.getValue() as string || '-' as string}</span>,
         },
         {
           accessorKey: "id",
+<<<<<<< HEAD
           header: "Aksi",
           cell: (info) => <>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 mb-2 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+=======
+          header: "Action",
+          cell: (info) => <>
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                     onClick={() => navigate('/orders/' + info.getValue() as string)}
                   >
                     Detail
@@ -345,9 +396,15 @@ const TanStackTable = ({uri1}) => {
         },
         {
           accessorKey: "id",
+<<<<<<< HEAD
           header: "Aksi",
           cell: (info) => <>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 mb-2 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+=======
+          header: "Action",
+          cell: (info) => <>
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                     onClick={() => navigate('/customers/' + info.getValue() as string)}
                   >
                     Detail
@@ -379,6 +436,7 @@ const TanStackTable = ({uri1}) => {
     )
 
   }
+<<<<<<< HEAD
   const getBalanceColumns = () => {
 
     setColumns(
@@ -464,6 +522,8 @@ const TanStackTable = ({uri1}) => {
 
   }
 
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   const getOrderReportColumns = () => {
 
     setColumns(
@@ -532,9 +592,15 @@ const TanStackTable = ({uri1}) => {
         // },
         {
           accessorKey: "id",
+<<<<<<< HEAD
           header: "Aksi",
           cell: (info) => <>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 mb-2 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+=======
+          header: "Action",
+          cell: (info) => <>
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                     onClick={() => navigate('/customers/' + info.getValue() as string)}
                   >
                     Detail
@@ -611,9 +677,15 @@ const TanStackTable = ({uri1}) => {
         // },
         {
           accessorKey: "id",
+<<<<<<< HEAD
           header: "Aksi",
           cell: (info) => <>
               <button type='button' className="flex items-center justify-center w-full px-4 py-3 mb-2 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+=======
+          header: "Action",
+          cell: (info) => <>
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                     onClick={() => navigate('/customers/' + info.getValue() as string)}
                   >
                     Detail
@@ -668,16 +740,26 @@ const TanStackTable = ({uri1}) => {
         },
         {
           accessorKey: "id",
+<<<<<<< HEAD
           header: "Aksi",
           cell: (info) => <>
               <button type='button' className="flex items-center justify-center px-4 py-3 mb-2 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
               // <button type='button' className="flex items-center text-center justify-center px-4 py-3 mb-2 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+=======
+          header: "Action",
+          cell: (info) => <>
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                     onClick={() => navigate('/categories/' + info.getValue() as string)}
                   >
                     Detail
               </button>
+<<<<<<< HEAD
               <button type='button' className="flex items-center justify-center px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
               // <button type='button' className="flex items-center justify-center px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+=======
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                     onClick={() => deleteCategories(info.getValue() as string)}
                   >
                     Hapus
@@ -778,6 +860,7 @@ const TanStackTable = ({uri1}) => {
       setIsLoading(true);
       setError(null);
 
+<<<<<<< HEAD
       let response;
 
       if (uri !== 'balances'){
@@ -787,6 +870,9 @@ const TanStackTable = ({uri1}) => {
         response = await axios.get(`${BASE_URL}/${uri}`, {withCredentials: true});
       }
 
+=======
+      const response = await axios.get(`${BASE_URL}/${uri}`);
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 
       if (response.status === 200) {
         console.log('response', response)
@@ -794,7 +880,10 @@ const TanStackTable = ({uri1}) => {
           setData(response.data.data);
         }
       }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
     } catch (error) {
       console.error("Error fetching data:", error);
       setError("Failed to fetch data. Please try again.");
@@ -810,7 +899,10 @@ const TanStackTable = ({uri1}) => {
                     .then(result =>{
                       console.log('result', result)
                       if(result.status === 200){
+<<<<<<< HEAD
                         getProducts(uri1)
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                         toast.success('Berhasil, Berhasil menghapus kategori')
                       }
                     })
@@ -826,12 +918,19 @@ const TanStackTable = ({uri1}) => {
   const deleteProduct = async (id) =>{
     try {
       if(id){
+<<<<<<< HEAD
         await axios.delete(`${BASE_URL}/products/` + id, {withCredentials: true})
                     .then(result =>{
                       console.log('result', result)
                       if(result.status === 200){
                         getProducts(uri1)
 
+=======
+        await axios.delete(`${BASE_URL}/product/` + id, {withCredentials: true})
+                    .then(result =>{
+                      console.log('result', result)
+                      if(result.status === 200){
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                         toast.success('Berhasil, Berhasil menghapus produk')
                       }
                     })
@@ -866,7 +965,11 @@ const TanStackTable = ({uri1}) => {
   }
   const deleteCustomer = async (id) =>{
     try {
+<<<<<<< HEAD
       if(id){
+=======
+      if(id){ 
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
         await axios.delete(`${BASE_URL}/customers/` + id, {withCredentials: true})
                     .then(result =>{
                       console.log('result', result)
@@ -884,6 +987,7 @@ const TanStackTable = ({uri1}) => {
     }
   }
 
+<<<<<<< HEAD
   const addNewItem = (type = null) => {
 		try {
 			if(!type){
@@ -927,6 +1031,8 @@ const TanStackTable = ({uri1}) => {
 		}
 	}
 
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   useEffect(() => {
     if(uri1){
       getProducts(uri1);
@@ -965,7 +1071,11 @@ const TanStackTable = ({uri1}) => {
       return new Intl.NumberFormat(locale, {
           style: 'currency',
           currency: currencyCode,
+<<<<<<< HEAD
           maximumFrAksiDigits: 2
+=======
+          maximumFractionDigits: 2
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
       }).format(amount);
   }
 
@@ -1012,12 +1122,20 @@ const TanStackTable = ({uri1}) => {
         </div>
         <DownloadBtn data={data} fileName="peoples" />
         <button
+<<<<<<< HEAD
           // onClick={() => navigate(`/${uri1}/add`)}
           onClick={addNewItem}
           className="px-4 py-2 ml-3 text-base bg-indigo-600 rounded hover:bg-indigo-700 transition-colors"
         >
           Tambah
         </button>
+=======
+          onClick={() => navigate(`/${uri1}/add`)}
+          className="px-4 py-2 bg-indigo-600 rounded hover:bg-indigo-700 transition-colors"
+        >
+          Tambah Item
+    </button>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
       </div>
 
       <div className="overflow-x-auto">
@@ -1134,6 +1252,7 @@ const TanStackTable = ({uri1}) => {
       <div className="mt-4 text-sm text-gray-400">
         Showing {table.getRowModel().rows.length} of {data.length} total rows
       </div>
+<<<<<<< HEAD
 
       <Modal isOpen={isOpen} onClose={closeModal} className="max-w-[700px] m-4">
         <div className="relative w-full p-4 overflow-y-auto bg-white no-scrollbar rounded-3xl dark:bg-gray-900 lg:p-11">
@@ -1233,6 +1352,8 @@ const TanStackTable = ({uri1}) => {
           </form>
         </div>
       </Modal>
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
     </div>
   );
 };

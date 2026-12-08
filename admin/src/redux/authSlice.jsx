@@ -11,12 +11,20 @@ let initialState = {
     errorMessage: null,
     loading: false,
     userInfo: {
+<<<<<<< HEAD
       email: ""
       // full_name: "",
       // uni: "",
       // is_admin: ""
     },
     userEmail: null
+=======
+      full_name: "",
+      email: "",
+      uni: "",
+      is_admin: ""
+    }
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 }
 
 const BASE_URL = import.meta.env.VITE_SERVER_MODE === 'development' ? import.meta.env.VITE_DEV_URL : import.meta.env.VITE_PROD_URL
@@ -28,6 +36,7 @@ const BASE_URL = import.meta.env.VITE_SERVER_MODE === 'development' ? import.met
 
 export const login = createAsyncThunk(
   '/auth/login',
+<<<<<<< HEAD
   async (data, {rejectWithValue}) => {
     await axios.post(`${BASE_URL}/auth/login`, data)
           .then(result => {
@@ -101,6 +110,18 @@ export const logout_ = createAsyncThunk(
               // this.iniatialState.userInfo = {
               //   full_name: result.data.data.full_name,
               // }
+=======
+  async (data) => {
+    await axios.post(`${BASE_URL}/auth/login`, data)
+          .then(result => {
+            console.log('result', result.data.data)
+            if(result.status === 200){
+
+              Cookies.set('token', result.data.data.token)
+              this.iniatialState.userInfo = {
+                full_name: result.data.data.full_name,
+              }
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
               // this.initialState.orgzInfo.orgz_id= result.data.data.orgz_id
               // this.initialState.orgzInfo.orgz_name= result.data.data.orgz_id
               //   ,
@@ -174,8 +195,13 @@ export const logout_ = createAsyncThunk(
 // })
 
 // export const postReducer = postSlice.reducer
+<<<<<<< HEAD
 export const authSlice = createSlice({
   name: "auth",
+=======
+export const authSlice                                                                     = createSlice({
+  name: "authphe",
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   initialState,
   reducers: {
     // login_: (state, action) => {
@@ -230,9 +256,13 @@ export const authSlice = createSlice({
         Cookies.remove('token')
     },
     logout: (state, action) => {
+<<<<<<< HEAD
       console.log(state)
         state.userInfo = null
         state.userEmail = null
+=======
+        state.userInfo = null
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
         Cookies.remove('token')
     }
     // addToCart: async (state, action) => {
@@ -309,6 +339,7 @@ export const authSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(
       login.pending, (state, action) => {
+<<<<<<< HEAD
         console.log('on pending')
         state.loading = true
         state.error = true
@@ -339,6 +370,25 @@ export const authSlice = createSlice({
     .addCase(
       login.rejected, (state, action) => {
         console.log('on rejected')
+=======
+        state.loading = true
+        state.error = true
+        state.errorMessage = null
+      },
+      login.fulfilled, (state, action) => {
+        console.log('action.payload', action.payload)
+        console.log('state', state)
+        Cookies.set('token', action.payload.token)
+        state.userInfo = {
+          full_name: action.payload.full_name,
+          email: action.payload.email,
+          uni: action.payload.uni,
+          is_admin: action.payload.is_admin
+        }
+        state.loading = false
+      },
+      login.rejected, (state, action) => {
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
         console.log('action.error', action.error)
         state.error = true
         state.errorMessage = action.error

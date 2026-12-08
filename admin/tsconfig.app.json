@@ -22,5 +22,9 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
+<<<<<<< HEAD
   "include": ["src", "src/utils/uploads/uploadImage.js"]
+=======
+  "include": ["src"]
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 }

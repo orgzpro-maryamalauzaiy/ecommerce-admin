@@ -85,7 +85,10 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
   const [isEditing, setIsEditing] = useState<boolean>(mode === 'edit');
   const [activeTab, setActiveTab] = useState<'details' | 'items' | 'payment'>('details');
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
+<<<<<<< HEAD
   const [subtotal, setSubtotal] = useState(0)
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 
   const [order, setOrder] = useState<Order>({
     invoice_number: "",
@@ -118,6 +121,7 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
     if ((mode === 'view' || mode === 'edit') && id) {
       fetchOrder();
     }
+<<<<<<< HEAD
 
     if(subtotal == 0){
       let subtotal = 0
@@ -134,6 +138,10 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
     console.log(subtotal)
     // order.items.map(item => item.price )
   }, [id, mode, subtotal]);
+=======
+    // order.items.map(item => item.price )
+  }, [id, mode, order.items]);
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 
   const fetchOrder = async () => {
     setIsLoading(true);
@@ -258,6 +266,7 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
         {/* Header */}
         <div className="flex justify-between items-start mb-6">
           <div>
+<<<<<<< HEAD
             <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Detail Pesanan</h1>
             <p className="text-gray-500 dark:text-gray-400 mt-1">
               Pesanan #{order.invoice_number}
@@ -265,6 +274,15 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
           </div>
           <div className="flex gap-3">
             {/* <button
+=======
+            <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Order Details</h1>
+            <p className="text-gray-500 dark:text-gray-400 mt-1">
+              Order #{order.invoice_number}
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <button
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
               onClick={() => setIsEditing(true)}
               className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
@@ -272,12 +290,20 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
               </svg>
               Edit Order
+<<<<<<< HEAD
             </button> */}
+=======
+            </button>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
             <button
               onClick={() => navigate('/orders')}
               className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors dark:border-gray-700"
             >
+<<<<<<< HEAD
               Kembali
+=======
+              Back to Orders
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
             </button>
           </div>
         </div>
@@ -285,7 +311,11 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
         {/* Status Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+<<<<<<< HEAD
             <p className="text-sm text-gray-500 dark:text-gray-400">Status Pesanan</p>
+=======
+            <p className="text-sm text-gray-500 dark:text-gray-400">Order Status</p>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
             <div className="flex items-center justify-between mt-1">
               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(order.order_status, 'order')}`}>
                 {order.order_status?.toUpperCase()}
@@ -293,19 +323,34 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
             </div>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+<<<<<<< HEAD
             <p className="text-sm text-gray-500 dark:text-gray-400">Status Pembayaran</p>
             <div className="flex items-center justify-between mt-1">
               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(order.payment_status, 'payment')}`}>
                 {order.payment_status?.toUpperCase() || 'PENDING'}
+=======
+            <p className="text-sm text-gray-500 dark:text-gray-400">Payment Status</p>
+            <div className="flex items-center justify-between mt-1">
+              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(order.payment_status, 'payment')}`}>
+                {order.payment_status?.toUpperCase()}
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
               </span>
             </div>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+<<<<<<< HEAD
             <p className="text-sm text-gray-500 dark:text-gray-400">Total Pesanan</p>
             <p className="text-xl font-bold text-gray-800 dark:text-white">{formatCurrency(order.total_price)}</p>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
             <p className="text-sm text-gray-500 dark:text-gray-400">Tanggal Pesanan</p>
+=======
+            <p className="text-sm text-gray-500 dark:text-gray-400">Total Amount</p>
+            <p className="text-xl font-bold text-gray-800 dark:text-white">{formatCurrency(order.total_price)}</p>
+          </div>
+          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+            <p className="text-sm text-gray-500 dark:text-gray-400">Order Date</p>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
             <p className="text-sm font-medium text-gray-800 dark:text-white">{formatDate(order.created_at)}</p>
           </div>
         </div>
@@ -342,6 +387,7 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <p className="text-sm text-gray-500 dark:text-gray-400">Customer Name</p>
+<<<<<<< HEAD
                   <p className="text-gray-800 dark:text-white font-medium">{order.customer_name || '-'}</p>
                 </div>
                 <div>
@@ -351,6 +397,17 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
                 <div>
                   <p className="text-sm text-gray-500 dark:text-gray-400">Phone Number</p>
                   <p className="text-gray-800 dark:text-white">{order.customer_phone || '-'}</p>
+=======
+                  <p className="text-gray-800 dark:text-white font-medium">{order.customer_name}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Email</p>
+                  <p className="text-gray-800 dark:text-white">{order.customer_email}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Phone Number</p>
+                  <p className="text-gray-800 dark:text-white">{order.customer_phone}</p>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                 </div>
               </div>
             </div>
@@ -445,7 +502,11 @@ const OrderDetail: React.FC<OrderDetailPageProps> = ({ mode = 'view' }) => {
                 <tfoot className="bg-gray-50 dark:bg-gray-700">
                   <tr>
                     <td colSpan={3} className="px-6 py-3 text-right font-medium text-gray-600 dark:text-gray-300">Subtotal:</td>
+<<<<<<< HEAD
                     <td className="px-6 py-3 font-medium text-gray-800 dark:text-white">{formatCurrency(order.total_price - order.admin_fee)}</td>
+=======
+                    <td className="px-6 py-3 font-medium text-gray-800 dark:text-white">{formatCurrency(order.subtotal)}</td>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                   </tr>
                   <tr>
                     {/* <td colSpan={3} className="px-6 py-3 text-right font-medium text-gray-600 dark:text-gray-300">Shipping Cost:</td>

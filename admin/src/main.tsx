@@ -1,5 +1,8 @@
 import { StrictMode } from "react";
+<<<<<<< HEAD
 import { BrowserRouter as Router } from "react-router-dom";
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 import { createRoot } from "react-dom/client";
 
 import {Provider} from 'react-redux'
@@ -19,9 +22,13 @@ createRoot(document.getElementById("root")!).render(
       <AppWrapper>
         <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
+<<<<<<< HEAD
           <Router>
             <App />
           </Router>
+=======
+          <App />
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
         </PersistGate>
         </Provider>
       </AppWrapper>

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useState, useEffect } from "react";
 import { DropdownItem } from "../ui/dropdown/DropdownItem";
 import { Dropdown } from "../ui/dropdown/Dropdown";
@@ -18,6 +19,20 @@ export default function UserDropdown() {
     }
 
   }, [userEmail])
+=======
+import { useState } from "react";
+import { DropdownItem } from "../ui/dropdown/DropdownItem";
+import { Dropdown } from "../ui/dropdown/Dropdown";
+import { Link } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
+// import {logout} from '../../redux/authSlice'
+
+export default function UserDropdown() {
+  const [isOpen, setIsOpen] = useState(false);
+  const {userInfo, logout} = useSelector(state => state.authReducer)
+  const dispatch = useDispatch()
+
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   function toggleDropdown() {
     setIsOpen(!isOpen);
   }
@@ -27,7 +42,11 @@ export default function UserDropdown() {
   }
 
   const handleLogout = () => {
+<<<<<<< HEAD
     dispatch(logout())
+=======
+    dispatch(logout)
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 
   }
   return (

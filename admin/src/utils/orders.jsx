@@ -74,7 +74,11 @@ export const data= {
 		values: datas && datas.map(orders => '/' +orders.order_status),
 		classNames: (value) =>
 			typeof value === "string" && value.includes("john")
+<<<<<<< HEAD
 				? "text-green-400 font-medium px-2 py-3"
+=======
+				? "text-green-400 font-medium"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 				: "text-white",
 	},
 	// ToggleEventhumbnail: {

@@ -8,7 +8,10 @@ import { useState, useEffect } from "react";
 // import NewDataTable from "../../components/Tables/NewDatatables";
 import TanStackTable from "../../components/tables/TanStackTable.js"
 import { data } from "../../utils/orders.jsx";
+<<<<<<< HEAD
 import OrderHeader from "../../components/header/OrderHeader.jsx";
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 // import { toast } from "react-toastify";
 // import supabase from "configs/supabase.js";
 
@@ -27,7 +30,10 @@ const Orders = () => {
   return (
     <>
       <div className="flex flex-wrap">
+<<<<<<< HEAD
         <OrderHeader/>
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
         {/* <div className="w-full mb-12 px-4">
           <CardTable />
         </div>

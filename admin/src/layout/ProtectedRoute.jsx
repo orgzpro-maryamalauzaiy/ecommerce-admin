@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useEffect } from 'react';
 import {useAuth} from '../providers/AuthProvider'
 import {useNavigate} from 'react-router-dom'
@@ -20,6 +21,21 @@ const ProtectedRoute = ({user}) => {
     // return <Navigate to="/signin" />;
     navigate('/admin/login')
     // return <Navigate to={"/admin/login"} replace></Navigate>
+=======
+import {useAuth} from '../providers/AuthProvider'
+import { Navigate } from 'react-router';
+import { Outlet } from 'react-router';
+import Signin from '../pages/AuthPages/SignIn'
+
+const ProtectedRoute = ({token}) => {
+  // const { token } = useAuth();
+
+  // Check if the user is authenticated
+  if (!token) {
+    // If not authenticated, redirect to the login page
+    // return <Navigate to="/signin" />;
+    return <SignIn ></SignIn>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   }
 
   // If authenticated, render the child routes

@@ -53,6 +53,7 @@ export default function CustomerInfoCard({id}) {
                   .then(result => {
                     console.log(result)
                     if(result.status === 200){
+<<<<<<< HEAD
                       toast.success("Berhasil!, Berhasil mengupdate customer")
                       // setCustomer({
                       //   full_name: result.data.data.full_name,
@@ -60,11 +61,23 @@ export default function CustomerInfoCard({id}) {
                       //   email: result.data.data.email,
                       //   avatar: result.data.data.avatar
                       // })
+=======
+                      setCustomer({
+                        full_name: result.data.data.full_name,
+                        phone_number: result.data.data.phone_number,
+                        email: result.data.data.email,
+                        avatar: result.data.data.avatar
+                      })
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                     }
                   })
 
     } catch (error) {
+<<<<<<< HEAD
       toast.error('Error!, Error save customer: ' + error)
+=======
+      toast.error('Error!, Error save categories: ' + error)
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
     }
     closeModal();
   };
@@ -76,7 +89,11 @@ export default function CustomerInfoCard({id}) {
           <h4 className="text-lg font-semibold text-gray-800 dark:text-white/90 lg:mb-6">
             Personal Information
           </h4>
+<<<<<<< HEAD
           <div className="w-20 h-20 overflow-hidden border border-gray-200 rounded-full dark:border-gray-800 my-5">
+=======
+          <div className="w-20 h-20 overflow-hidden border border-gray-200 rounded-full dark:border-gray-800">
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
             <img src={customer.avatar} alt="user" />
           </div>
 
@@ -158,7 +175,11 @@ export default function CustomerInfoCard({id}) {
               Edit customer
             </h4>
             <p className="mb-6 text-sm text-gray-500 dark:text-gray-400 lg:mb-7">
+<<<<<<< HEAD
               {/* Update customer details to keep your categories up-to-date. */}
+=======
+              Update your details to keep your categories up-to-date.
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
             </p>
           </div>
           <form className="flex flex-col">
@@ -214,6 +235,7 @@ export default function CustomerInfoCard({id}) {
 
                   <div className="col-span-2 lg:col-span-1">
                     <Label>Nama</Label>
+<<<<<<< HEAD
                     <Input type="text" value={customer.full_name} onChange={(e) => setCustomer({...customer, full_name: e.target.value})} />
                   </div>
 
@@ -226,6 +248,15 @@ export default function CustomerInfoCard({id}) {
                     <Label>Email</Label>
                     <Input type="email" value={customer.email} onChange={(e) => setCustomer({...customer, email: e.target.value})} />
                   </div>
+=======
+                    <Input type="text" value={customer.name} onChange={(e) => setcustomer({...customer, name: e.target.value})} />
+                  </div>
+
+                  {/* <div className="col-span-2 lg:col-span-1">
+                    <Label>Phone</Label>
+                    <Input type="text" value={customer.phone_number} onChange={(e) => setcustomer({...customer, phone_number: e.target.value})} />
+                  </div> */}
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 
                   {/* <div className="col-span-2">
                     <Label>Bio</Label>
@@ -238,7 +269,11 @@ export default function CustomerInfoCard({id}) {
               <Button size="sm" variant="outline" onClick={closeModal}>
                 Close
               </Button>
+<<<<<<< HEAD
               <button type='button' className="flex items-center justify-center px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+=======
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                 onClick={() => handleSave()}
               >
                 Save

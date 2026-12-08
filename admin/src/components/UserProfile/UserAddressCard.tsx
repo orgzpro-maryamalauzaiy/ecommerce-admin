@@ -4,7 +4,10 @@ import { Modal } from "../ui/modal";
 import Button from "../ui/button/Button";
 import Input from "../form/input/InputField";
 import Label from "../form/Label";
+<<<<<<< HEAD
 import { EyeCloseIcon, EyeIcon } from '../../icons';
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 import { toast } from "react-toastify";
 import axios from "axios";
 
@@ -12,8 +15,11 @@ const BASE_URL = import.meta.env.VITE_SERVER_MODE === 'development' ? import.met
 
 export default function UserAddressCard({token}) {
   const { isOpen, openModal, closeModal } = useModal();
+<<<<<<< HEAD
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+=======
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
   const [user, setUser] = useState({
       // full_name: "",
       // email: "",
@@ -78,7 +84,11 @@ export default function UserAddressCard({token}) {
     console.log("Saving changes...");
     try {
       console.log('password', user.password)
+<<<<<<< HEAD
       await axios.patch(`${BASE_URL}/auth/change-password`, {password: user.password}, {withCredentials: true})
+=======
+      await axios.patch(`${BASE_URL}/auth/reset-password`, {password: user.password}, {withCredentials: true})
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                   .then(result => {
                     console.log('result', result)
                     if(result.status === 200){
@@ -188,6 +198,7 @@ export default function UserAddressCard({token}) {
               <div className="grid grid-cols-1 gap-x-6 gap-y-5 lg:grid-cols-2">
                 <div>
                   <Label>Password</Label>
+<<<<<<< HEAD
                   <div className="relative">
                     <Input type={showPassword ? "text" : "password"} value={user.password} onChange={(e) => handleFormData('password', e.target.value)} />
                     <span
@@ -201,10 +212,14 @@ export default function UserAddressCard({token}) {
                       )}
                     </span>
                   </div>
+=======
+                  <Input type="password" value={user.password} onChange={(e) => handleFormData('password', e.target.value)} />
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                 </div>
 
                 <div>
                   <Label>Confirm Password</Label>
+<<<<<<< HEAD
                   <div className="relative">
                     <Input type={showPassword ? "text" : "password"} value={confirm_password} onChange={(e) => setConfirmPassword(e.target.value)}/>
                     <span
@@ -225,6 +240,13 @@ export default function UserAddressCard({token}) {
                   {/* {error.error && (
                     <span className="text-red-400 text-sm">{error.message} </span>
                   )} */}
+=======
+                  <Input type="password" value={confirm_password} onChange={(e) => setConfirmPassword(e.target.value)}/>
+                  {/* setUser({...user, confirm_password: e.target.value}) */}
+                  {error.error && (
+                    <span className="text-red-400 text-sm">{error.message} </span>
+                  )}
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                 </div>
 
                 {/* <div>
@@ -242,7 +264,11 @@ export default function UserAddressCard({token}) {
               <Button size="sm" variant="outline" onClick={closeModal}>
                 Close
               </Button>
+<<<<<<< HEAD
               <button type='button' className="flex items-center justify-center px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+=======
+              <button type='button' className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
                 onClick={() => handleSave()}
               >
                 Save

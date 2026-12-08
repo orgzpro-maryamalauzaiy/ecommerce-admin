@@ -43,14 +43,22 @@ await axios.get(`${BASE_URL}/categories`)
 
 export const data= {
 	'No.': {
+<<<<<<< HEAD
 		values: datas?.map(category => category.id),
+=======
+		values: datas.map(category => category.id),
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 		classNames: (value) =>
 			value === "Jane Smith" || value === "Emma Martinez"
 				? "text-green-400 font-medium"
 				: "text-white",
 	},
 	'Nama': {
+<<<<<<< HEAD
 		values: datas?.map(category => category.name),
+=======
+		values: datas.map(category => category.name),
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 		renderValue: (value) => {
 					return (
 						// <div className='font-medium'>
@@ -60,7 +68,11 @@ export const data= {
 				}
 	},
 	Parent: {
+<<<<<<< HEAD
 		values: datas?.map(category => category.parent_category_name),
+=======
+		values: datas.map(category => category.parent_category_name),
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 		classNames: (value) =>
 			typeof value === "string" && value.includes("john")
 				? "text-green-400 font-medium"

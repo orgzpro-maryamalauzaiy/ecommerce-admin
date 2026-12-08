@@ -237,7 +237,11 @@ export default function CategoryCreate() {
       // xhr.open('POST', '/api/categoriess', true);
       // xhr.send(formData);
 
+<<<<<<< HEAD
       const response = await axios.post(`${BASE_URL}/categories`, categories, {withCredentials: true});
+=======
+      const response = await axios.post(`${BASE_URL}/categories`, categories);
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
 
         console.log(response)
 
@@ -345,7 +349,11 @@ export default function CategoryCreate() {
   };
 
   return (
+<<<<<<< HEAD
     <ComponentCard title="Tambah Kategori">
+=======
+    <ComponentCard title="Create New categories">
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Image Upload */}
         {/* <div>
@@ -445,7 +453,11 @@ export default function CategoryCreate() {
         {/* categories Name */}
         <div>
           <Label htmlFor="name">
+<<<<<<< HEAD
             Nama <span className="text-red-500">*</span>
+=======
+            categories Name <span className="text-red-500">*</span>
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
           </Label>
           <Input
             type="text"
@@ -453,9 +465,15 @@ export default function CategoryCreate() {
             name="name"
             value={categories.name}
             onChange={handleInputChange}
+<<<<<<< HEAD
             placeholder=""
             // required
             // disabled={isUploading}
+=======
+            placeholder="Enter categories name"
+            // required
+            disabled={isUploading}
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
           />
         </div>
 
@@ -488,7 +506,11 @@ export default function CategoryCreate() {
             className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             // disabled={isUploading || !categories.image}
           >
+<<<<<<< HEAD
             Simpan
+=======
+            {isUploading ? `Uploading... ${uploadProgress}%` : 'Create categories'}
+>>>>>>> 08ee73f223edfafd53f9b3fafefb00ec6ae023c8
           </button>
         </div>
       </form>
